@@ -1,0 +1,19 @@
+FROM debian:latest
+
+RUN apt-get update; apt-get --yes --force-yes install gcc tree
+
+RUN mkdir -p /folder/directory/ordner
+
+WORKDIR /folder/directory/ordner
+
+RUN mkdir ./files
+
+COPY . ./files
+
+RUN touch example_file
+
+RUN gcc -Wall -Wextra -Werror ./files/main.c -o ./files/program
+
+RUN chmod +x ./files/script.sh
+
+CMD ["./files/script.sh"]

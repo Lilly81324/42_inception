@@ -1,0 +1,13 @@
+# This code will be run only once, when the Container is created:
+FROM debian:latest
+
+WORKDIR /var/simple
+
+COPY . .
+
+RUN apt-get update; apt-get --yes --force-yes install gcc
+
+RUN gcc main.c -o program
+
+# This code will be run anytime that our Container is run
+CMD ["./program"]
