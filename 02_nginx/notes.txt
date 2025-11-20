@@ -172,4 +172,53 @@ Take a look at the path its trying to open, and check if that is where your file
 You can also try to look into /var/log/nginx/access.log,
 if it holds any usefull information.
 
-Hope this helped
+RUNNING NGINX with Docker -----------------------------------------------------
+
+Lots of information will be relevant at different points.
+So things marked [1] will relate to other things marked with [1].
+
+What we need:
+Files to service as webpages [1]
+[Optional: Nginx Configuration file]
+Server Configuration file
+SSL Certificate[2] + SSL key[3]
+
+Nginx Configuration file (./nginx_configs/nginx.conf)
+Your file needs to include your server config.
+
+The Server Configuration file (./server_configs/minimal.conf)
+Needs to be set up according to the instructions above.
+Make sure that your Locations have the right root folder[1].
+Remember to configure a port[4].
+Set up ssl for the listener and ensure you use the 
+ssl_certificate[2] and ssl_certificate_key[3]
+
+SSL Certificate[2] + SSL Key[3]
+Create them according to the instructions above
+
+Now our Dockerfile needs to start by installing the NGINX (see above)
+Then we create the folder for our ssl stuff, and
+copy the certificate[2] and key[3] from our folder into the Container.
+We delete whatever old configs and html files there are for the nginx,
+and copy our new ones to there instead.
+This means copying all the html files, where you want your root [1]
+Then make sure to EXPOSE your chosen port, [4]
+so the caller can interact with your docker through it.
+WIP something about the daemon
+
+Now construct our Container with 
+docker build -t <container-name> <path>
+<container-name>: The name for your Container.
+I recommend just calling it nginx
+<path>: The path, where you have all the files mentioned above.
+Example:
+docker build -t nginx .
+
+Then we can run the Container with:
+docker run -d -p <host_port>:<container_port> <path>
+<host_port>: A port you can choose on your host machine to connect through.
+So basically the number you write after "https://localhost:"
+I really recommend keeping it the same as your container_port.
+<container_port>: Port[4] that your NGINX is running on
+<path>: Wherever building stored your Container
+docker run -d -p 8080:80 docker.io/library/nginx
