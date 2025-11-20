@@ -204,7 +204,17 @@ and copy our new ones to there instead.
 This means copying all the html files, where you want your root [1]
 Then make sure to EXPOSE your chosen port, [4]
 so the caller can interact with your docker through it.
-WIP something about the daemon
+
+Now, normally when the nginx is run, it is ran as a daemon.
+This means it runs as a background process.
+However, when a Docker runs, it executes its CMD,
+and when the process started by this stops, 
+then the Docker stops running as well.
+So we need to specify, that our NGINX should be ran as a main process.
+This binds the lifecycle of our NGINX to the one of the Container.
+So now our NGINX doesnt finish prematurely.
+That is why we write:
+CMD ["nginx", "-g", "daemon off;"]
 
 Now construct our Container with 
 docker build -t <container-name> <path>
@@ -218,7 +228,30 @@ Then we can run the Container with:
 docker run -d -p <host_port>:<container_port> <path>
 <host_port>: A port you can choose on your host machine to connect through.
 So basically the number you write after "https://localhost:"
-I really recommend keeping it the same as your container_port.
+I recommend keeping it the same as your container_port.
 <container_port>: Port[4] that your NGINX is running on
 <path>: Wherever building stored your Container
-docker run -d -p 8080:80 docker.io/library/nginx
+Example:
+docker run -d -p 80:80 docker.io/library/nginx
+
+Now you can check if your server is running by going to:
+https://localhost:<host_port>
+
+If the page is not found, make sure you chose the right host port.
+I found that when pressing a button that redirects me,
+it goes to https://localhost:<container_port>,
+which wont work if container_port and host_port differ.
+You will have to retype the host_port in the search bar manually.
+
+To stop your NGINX, run:
+docker ps
+to show the currently running dockers and note the Container ID.
+Then run
+docker stop <Container ID>
+
+Sometimes the Docker proxy keeps the port open.
+To fix this, remove the docker, first run:
+docker ps -a
+Check if any Container has a "PORT" they use.
+Note their Container ID and run:
+docker rm <Container ID>

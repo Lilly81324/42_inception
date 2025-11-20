@@ -136,6 +136,17 @@ docker build -t <image_name> <directory>
 <directory>: Directory, where to start reading files from for Dockerfile
 (More info higher)
 
+You can also specify a <name> instead of a <container_id>
+You can set the name by adding --name <name> into the run command
+
+Docker run
+docker run -d [--name <name>] [-p <host_port>:<container_port>] <path>
+<name>: name for the Container to reference by (used in stop and rm)
+<host_port>: Port to run the Container proxy on, redirects
+<container_port: Port that the Container proxy sends to
+<path>: Location that the Image was stored
+
+
 Stop Docker
 docker stop <container_id>:
 <container_id>: alphanumeric id for a specific container 

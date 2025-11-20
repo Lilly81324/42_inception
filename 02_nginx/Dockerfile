@@ -41,5 +41,5 @@ COPY ./html_pages /usr/share/nginx/html
 # Open port for binding to Host Machine
 EXPOSE 80
 
-# Run nginx as non background process
+# Run nginx as main process, so the Docker doesnt stop
 CMD ["nginx", "-g", "daemon off;"]
