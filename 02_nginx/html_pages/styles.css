@@ -1,0 +1,51 @@
+body{
+	text-align: middle;
+	padding: 3rem;
+}
+
+.txt{
+	padding: 0.1rem 0.1rem;
+	color: rgb(0, 0, 0);
+	text-align: center;
+}
+
+.img{
+	text-align: center;
+}
+
+.btn{
+	/* Height offset from last element */
+	margin: 1rem auto;
+	/* Usage of width before wrapping */
+	width: 100%;
+	/* Usage of height before wrapping */
+	height: 40%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	align-items: center;
+}
+
+.homebutton{
+	
+	padding: 1.1rem 1.0rem;
+	margin: 1rem;
+	text-decoration: none;
+	background-color: rgb(113, 118, 141);
+	box-shadow: 0px 0px 5px 1px rgb(0, 26, 170);
+	border: 2px solid #000957;
+	border-radius: 20px;
+	color: rgb(0, 0, 0);
+}
+
+.buttons{
+	
+	padding: .5rem 0.8rem;
+	margin: 1rem;
+	text-decoration: none;
+	background-color: rgb(189, 189, 189);
+	box-shadow: 2.5px 2.5px 5px 1px rgb(71, 71, 71);
+	border: 2px solid #000000;
+	border-radius: 20px;
+	color: black;
+}
