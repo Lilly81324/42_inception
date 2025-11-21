@@ -1,0 +1,6 @@
+Remember to not upload any private information
+The .gititgnore is supposed to be for that.
+But I dont think we are allowed to upload that one as well.
+
+When doing the eval, copy secret files into directory
+.../nginx/tools/ssl

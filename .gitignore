@@ -1,0 +1,3 @@
+srcs/requirements/nginx/tools/ssl/server.crt
+srcs/requirements/nginx/tools/ssl/server.key
+srcs/\.env

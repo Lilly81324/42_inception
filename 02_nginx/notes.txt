@@ -73,7 +73,7 @@ listen       <ip>:<port>;
 <ip>: IP adress to use for your server
 <port>: port number the server will be listening on
 To something like
-listen 127.0.0.1:80
+listen 127.0.0.1:443
 
 Now you can add Locations.
 Theese are like directories in your server,
@@ -140,10 +140,10 @@ Connect to your Server by writing this into your browser:
 http://<ip>:<port>
 <ip>: Ip Adress you specified earlier for the listen directive
 <port>: Port specified in the same way
-Example: http://127.0.0.1:80
+Example: http://127.0.0.1:443
 
 You can access your Locations here by putting their name after the previous text.
-Example: http://127.0.0.1:80/home
+Example: http://127.0.0.1:443/home
 
 This will likely do nothing, since the Server tries to find the index file,
 when you only specify a directory.
@@ -152,7 +152,7 @@ Here, this would be </homes_root>/home/index.html
 
 You can now visit any files in your Locations connected directory, 
 by writing its name at the end of the adress.
-http://127.0.0.1:80/home/file.txt
+http://127.0.0.1:443/home/file.txt
 
 If you always get 403 error, makes sure the permissions are correct.
 That means (e)x(ecute) permission for all directories, 
@@ -232,7 +232,7 @@ I recommend keeping it the same as your container_port.
 <container_port>: Port[4] that your NGINX is running on
 <path>: Wherever building stored your Container
 Example:
-docker run -d -p 80:80 docker.io/library/nginx
+docker run -d -p 443:443 docker.io/library/nginx
 
 Now you can check if your server is running by going to:
 https://localhost:<host_port>

@@ -1,0 +1,9 @@
+name: ${NAME}
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: inception-nginx
+    ports: 
+    - "${NGINX_PORT}:${NGINX_PORT}"
+    build: ./requirements/nginx/

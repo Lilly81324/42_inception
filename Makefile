@@ -1,0 +1,75 @@
+NAME=abc.txt
+COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml
+PURPLE = \033[1;35m # Green color
+BROWN = \033[0;33m # Green color
+GREEN = \033[0;32m # Green color
+RED = \033[0;31m # Green color
+NC = \033[0m # No color
+
+# For messages, write
+# echo "$(PURPLE)Inception: $(...)...$(NC)"
+# Purple = 	Inceptions name only!
+# Green = 	postiive feedback
+# Brown =	Neutral feedback
+# Red = 	negative feedback
+
+
+# Composes Dockers, if no Images exist
+all:
+# Has to check individually somehow
+	@if docker images --format table | grep -q nginx; then \
+		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\
+	else \
+		make build ;\
+	fi
+
+# Show all currently running Inception Containers
+show:
+	@docker ps | grep inception | awk '{print $$NF}'
+
+# Launches all Containers as background processes
+run:
+	docker compose $(COMPOSE_PATH_FLAGS) up -d
+	@echo "$(PURPLE)Inception: $(GREEN)Started all Containers$(NC)"
+
+# Builds all Images
+build:
+	docker compose $(COMPOSE_PATH_FLAGS) build
+
+
+# Builds without caching
+rebuild:
+	docker compose $(COMPOSE_PATH_FLAGS) build --no-cache
+
+
+# Stops all services, if any are running
+stop:
+	@if docker ps | grep -q inception; then \
+		docker compose $(COMPOSE_PATH_FLAGS) stop ;\
+		echo "$(PURPLE)Inception: $(GREEN)Stopped all Containers$(NC)";\
+	fi
+
+
+# Removes Containers, stopping any running ones
+clean: stop
+	@if docker ps -a | grep -q inception-nginx; then \
+		docker rm inception-nginx ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Container$(NC)";\
+	fi
+
+
+# Deletes Images, stopping and deleting running Containers
+fclean: clean
+	@if docker images --format table | grep -q nginx; then \
+		docker rmi -f nginx ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Image$(NC)";\
+	fi
+
+# Displays helpfull info
+# safe
+help:
+	@echo "$(PURPLE)Inception:"
+	@echo "$(BROWN)    make all : Set up Dockers and Containers by running the docker-compose.yml"
+	@echo "$(BROWN)    make run : To run the Containers that were created"
+	@echo -n "$(NC)"
+	
