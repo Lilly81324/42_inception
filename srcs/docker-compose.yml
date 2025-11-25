@@ -7,3 +7,12 @@ services:
     ports: 
     - "${NGINX_PORT}:${NGINX_PORT}"
     build: ./requirements/nginx/
+  mariadb:
+    image: mariadb:latest
+    container_name: inception-mariadb
+    build: ./requirements/mariadb/
+    environment:
+      - MDB_RT_PASSWORD: ${MARIDADB_ROOT_PASSWORD}
+      - MDB_DATABASE: inceptionDB
+      - MDB_USER: user
+      - MDB_PASSWORD: ${MARIADB_PASSWORD}

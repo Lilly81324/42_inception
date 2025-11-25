@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Set the values to your liking
 export db_name=test_base
 export db_user=test_user

@@ -80,3 +80,13 @@ mariadb --user=<user> --password=<pwd> <base_name> < <input_file>
 <pwd>: Password for that user
 <base_name>: Name of the Database to log into
 <input_file>: Name of the file containing the MariaDb Instructions to execute
+
+
+--------------
+
+Installing MariaDB on the Container
+
+Usefull links:
+Guide for a quickstart script for MariaDB:
+https://mariadb.com/docs/platform/mariadb-platform-quickstart-guides/security
+

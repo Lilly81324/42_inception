@@ -1,4 +1,0 @@
-id	username	score
-1	alice	42
-2	bob	99
-3	peter	90
