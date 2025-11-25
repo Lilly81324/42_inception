@@ -1,0 +1,82 @@
+Install MariaDB with
+sudo apt update
+sudo apt install mariadb-server
+(might need mysql as well -> -y flag)
+
+Then run:
+sudo mysql_secure_installation
+
+And Input:
+the root password
+... (WIP)
+
+Then, in the setup.sh script, 
+change the username, password and databse name to your liking.
+Then run the script and generate database instructions like:
+(might need to give permission via "chmod +x ./setup.sh")
+./setup.sh
+
+Then, give theese instructions to mariadb through:
+sudo mysql < db1.sql
+(You might first need to input your sudo password)
+(Then you will have to input the database password you have chosen)
+
+This will be used to generate your database.
+
+Now you can connect via method 1 or 2:
+1)
+mariadb -u <username> -p
+<username>: the users name you chose for the database
+You will then have to input the database password you chose
+Then run
+USE <database_name>
+<database_name>: The name of your database
+
+2)
+mariadb -u <username> -p <database_name>
+<database_name>: The name of your database
+
+You should now see:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 64
+Server version: 10.11.14-MariaDB-0+deb12u2 Debian 12
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+MariaDB [test_base]> 
+
+You can quit this by typing \q and then hitting Enter.
+
+To create a table for example:
+Run this, either line by line, 
+pressing Enter after every line,
+or by copy pasting it all in:
+CREATE TABLE <name> (
+    <entry1> INT AUTO_INCREMENT PRIMARY KEY,
+    <entry2> VARCHAR(50),
+    <entry3> INT
+);
+<name>: A name for the table of your choosing
+<entry1-3>: Names for each column, 
+			that describe what the values stand for
+
+This creates a table of 2 ints and one string.
+
+We can now input data in here, by writing the instruction:
+INSERT INTO users (<entry2>, <entry3>)
+VALUES ('peter', 90), ('parker', 60);
+<name>: The tables name
+<entry1-3>: Names for each column, 
+			that describe what the values stand for
+
+You can print out this table with 
+SELECT * FROM <name> ;
+<name>: The tables name
+
+You can quit this by typing \q and then hitting Enter.
+
+To run mariadb in non-interactive mode:
+mariadb --user=<user> --password=<pwd> <base_name> < <input_file>
+<user>: Name of the user to log in as
+<pwd>: Password for that user
+<base_name>: Name of the Database to log into
+<input_file>: Name of the file containing the MariaDb Instructions to execute

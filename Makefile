@@ -5,6 +5,9 @@ BROWN = \033[0;33m # Green color
 GREEN = \033[0;32m # Green color
 RED = \033[0;31m # Green color
 NC = \033[0m # No color
+SECRET_DIR_BACKUP = ./secrets/
+SECRET_DIR_NGINX = ./srcs/requirements/nginx/tools/ssl/
+SECRETS = $(SECRET_DIR_NGINX)server.key $(SECRET_DIR_NGINX)server.crt
 
 # For messages, write
 # echo "$(PURPLE)Inception: $(...)...$(NC)"
@@ -13,9 +16,12 @@ NC = \033[0m # No color
 # Brown =	Neutral feedback
 # Red = 	negative feedback
 
+# Get Nginx secret files from Backup directory
+$(SECRET_DIR_NGINX)%: $(SECRET_DIR_BACKUP)%
+	cat $< > $@
 
 # Composes Dockers, if no Images exist
-all:
+all: $(SECRETS)
 # Has to check individually somehow
 	@if docker images --format table | grep -q nginx; then \
 		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\

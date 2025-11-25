@@ -1,3 +1,5 @@
 srcs/requirements/nginx/tools/ssl/server.crt
 srcs/requirements/nginx/tools/ssl/server.key
 srcs/\.env
+secrets/server.crt
+secrets/server.key

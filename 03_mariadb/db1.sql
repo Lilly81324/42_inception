@@ -1,0 +1,5 @@
+CREATE DATABASE IF NOT EXISTS test_base ;
+CREATE USER IF NOT EXISTS 'test_user'@'%' IDENTIFIED BY 'pwd123' ;
+GRANT ALL PRIVILEGES ON test_base.* TO 'test_user'@'%' ;
+ALTER USER 'root'@'localhost' IDENTIFIED BY '12345' ;
+FLUSH PRIVILEGES;
