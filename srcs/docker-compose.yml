@@ -12,7 +12,7 @@ services:
     container_name: inception-mariadb
     build: ./requirements/mariadb/
     environment:
-      - MDB_RT_PASSWORD: ${MARIDADB_ROOT_PASSWORD}
-      - MDB_DATABASE: inceptionDB
-      - MDB_USER: user
-      - MDB_PASSWORD: ${MARIADB_PASSWORD}
+      MDB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MDB_DATABASE: inceptionDB
+      MDB_USER: user
+      MDB_PASSWORD: ${MARIADB_PASSWORD}

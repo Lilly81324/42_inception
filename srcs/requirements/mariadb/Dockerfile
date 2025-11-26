@@ -1,9 +1,18 @@
 FROM debian:bookworm
 
 # Check for updates
-RUN sudo apt update
+RUN apt update
 
 # Install MariaDB 
-RUN sudo apt install -y mariadb-server
+RUN apt install -y mariadb-server gettext-base systemd
 
-# Set up Database
+
+WORKDIR /var/simple
+
+COPY . .
+
+RUN cat new.cnf > /etc/mysql/mariadb.conf.d/50-server.cnf
+
+USER mysql
+
+CMD ["./run.sh"]

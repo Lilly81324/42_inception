@@ -1,5 +1,5 @@
 NAME=abc.txt
-COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml
+COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml --progress=plain
 PURPLE = \033[1;35m # Green color
 BROWN = \033[0;33m # Green color
 GREEN = \033[0;32m # Green color
@@ -62,6 +62,10 @@ clean: stop
 		docker rm inception-nginx ;\
 		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Container$(NC)";\
 	fi
+	@if docker ps -a | grep -q inception-mariadb; then \
+		docker rm inception-mariadb ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Container$(NC)";\
+	fi
 
 
 # Deletes Images, stopping and deleting running Containers
@@ -69,6 +73,10 @@ fclean: clean
 	@if docker images --format table | grep -q nginx; then \
 		docker rmi -f nginx ;\
 		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Image$(NC)";\
+	fi
+	@if docker images --format table | grep -q mariadb; then \
+		docker rmi -f mariadb ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Image$(NC)";\
 	fi
 
 # Displays helpfull info
