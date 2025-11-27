@@ -1,5 +1,5 @@
 NAME=abc.txt
-COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml --progress=plain
+COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml #--progress=plain
 PURPLE = \033[1;35m # Green color
 BROWN = \033[0;33m # Green color
 GREEN = \033[0;32m # Green color

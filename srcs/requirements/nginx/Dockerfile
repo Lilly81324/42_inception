@@ -1,4 +1,4 @@
-FROM debian:bookworm
+FROM debian:bookworm-20251117-slim
 
 # Update packages
 RUN apt-get update
