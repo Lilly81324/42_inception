@@ -23,6 +23,7 @@ $(SECRET_DIR_NGINX)%: $(SECRET_DIR_BACKUP)%
 # Composes Dockers, if no Images exist
 all: $(SECRETS)
 # Has to check individually somehow
+# CURRENTLY BROKEN
 	@if docker images --format table | grep -q nginx; then \
 		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\
 	else \
@@ -66,6 +67,10 @@ clean: stop
 		docker rm inception-mariadb ;\
 		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Container$(NC)";\
 	fi
+	@if docker ps -a | grep -q inception-wordpress; then \
+		docker rm inception-wordpress ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted WordPress Container$(NC)";\
+	fi
 
 
 # Deletes Images, stopping and deleting running Containers
@@ -77,6 +82,10 @@ fclean: clean
 	@if docker images --format table | grep -q mariadb; then \
 		docker rmi -f mariadb ;\
 		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Image$(NC)";\
+	fi
+	@if docker images --format table | grep -q wordpress; then \
+		docker rmi -f wordpress ;\
+		echo "$(PURPLE)Inception: $(GREEN)Deleted WordPress Image$(NC)";\
 	fi
 
 # Displays helpfull info

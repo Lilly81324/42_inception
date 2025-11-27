@@ -6,7 +6,6 @@ RUN apt update
 # Install MariaDB 
 RUN apt install -y mariadb-server gettext-base systemd
 
-
 WORKDIR /var/simple
 
 COPY . .
