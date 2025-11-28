@@ -12,6 +12,8 @@ COPY . .
 
 RUN cat new.cnf > /etc/mysql/mariadb.conf.d/50-server.cnf
 
-USER mysql
+RUN mkdir -p /run/mysqld
+
+RUN chown -R mysql:mysql /run/mysqld
 
 CMD ["./run.sh"]

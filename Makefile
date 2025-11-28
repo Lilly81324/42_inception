@@ -24,11 +24,12 @@ $(SECRET_DIR_NGINX)%: $(SECRET_DIR_BACKUP)%
 all: $(SECRETS)
 # Has to check individually somehow
 # CURRENTLY BROKEN
-	@if docker images --format table | grep -q nginx; then \
-		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\
-	else \
-		make build ;\
-	fi
+# 	@if docker images --format table | grep -q nginx; then \
+# 		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\
+# 	else \
+# 		make build ;\
+# 	fi
+	make build
 
 # Show all currently running Inception Containers
 show:
@@ -75,18 +76,7 @@ clean: stop
 
 # Deletes Images, stopping and deleting running Containers
 fclean: clean
-	@if docker images --format table | grep -q nginx; then \
-		docker rmi -f nginx ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Image$(NC)";\
-	fi
-	@if docker images --format table | grep -q mariadb; then \
-		docker rmi -f mariadb ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Image$(NC)";\
-	fi
-	@if docker images --format table | grep -q wordpress; then \
-		docker rmi -f wordpress ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted WordPress Image$(NC)";\
-	fi
+	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
 
 # Displays helpfull info
 # safe
@@ -95,4 +85,5 @@ help:
 	@echo "$(BROWN)    make all : Set up Dockers and Containers by running the docker-compose.yml"
 	@echo "$(BROWN)    make run : To run the Containers that were created"
 	@echo -n "$(NC)"
-	
+
+.PHONY: all show run build rebuild stop clean fclean help

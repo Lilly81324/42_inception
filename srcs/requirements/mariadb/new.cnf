@@ -12,7 +12,8 @@
 # * Basic Settings
 #
 
-#user                    = mysql
+user                    = mysql
+socket                  = /run/mysqld/mysqld.sock
 pid-file                = /run/mysqld/mysqld.pid
 basedir                 = /usr
 #datadir                 = /var/lib/mysql
