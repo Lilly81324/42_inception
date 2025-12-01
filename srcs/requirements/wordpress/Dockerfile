@@ -22,7 +22,5 @@ COPY ./www.conf /etc/php/8.2/fpm/pool.d/www.conf
 RUN rm -f ./wordpress/wp-config.php
 COPY ./wp-config.php ./wordpress/wp-config.php
 
-COPY ./run.sh ./run.sh
-
 # Run in foreground
 CMD ["php-fpm8.2", "-F"]

@@ -2,13 +2,13 @@ name: ${NAME}
 
 services:
   nginx:
-    image: nginx
+    image: nginx:1.0
     container_name: inception-nginx
     ports: 
     - "${NGINX_PORT}:${NGINX_PORT}"
     build: ./requirements/nginx/
   mariadb:
-    image: mariadb
+    image: mariadb:1.0
     container_name: inception-mariadb
     build: ./requirements/mariadb/
     environment:
@@ -16,7 +16,12 @@ services:
       MDB_DATABASE: inceptionDB
       MDB_USER: user
       MDB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - mariadb_vol:/var/lib/mysql
   wordpress:
-    image: wordpress
+    image: wordpress:1.0
     container_name: inception-wordpress
     build: ./requirements/wordpress/
+
+volumes:
+  mariadb_vol:
