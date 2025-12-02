@@ -3,33 +3,32 @@ https://www.ionos.de/digitalguide/hosting/blogs/wordpress-nginx/
 
 Installing:
 apt install wordpress
-Requires:
-curl, nginx or apache2, mariadb-server
-(apt install wordpress curl apache2 mariadb-server)
-
-Log into Database
-sudo mysql -u root -p
-
-Then create Database for Wordpress:
-CREATE DATABASE WordPress CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
-Make User for this DB:
-CREATE USER 'user'@'localhost' IDENTIFIED BY 'password'
-GRANT ALL PRIVILEGES ON WordPress.* TO 'user'@'localhost'
 
 Install PHP:
 sudo apt install php-fpm
 
-Install Link between the two:
-sudo apt-get install php-mysql
+Install wget:
+sudo apt install wget
 
 Make directory for html pages:
+(I recommend replacing example.com with something unique to you)
 sudo mkdir -p /var/www/html/example.com
 cd /var/www/html/example.com
 
-In that folder, download wordpress:
+In that folder, download and unzip wordpress:
 wget https://wordpress.org/latest.tar.gz
 tar -xvzf latest.tar.gz
+
+Wordpress Config --------------------------------------------------------------
+
+You need to set up a Config for Wordpress, 
+so it knows how to access the mariaDB Database.
+For this, I just took the automatically generated config,
+and put in my Databases information:
+define( 'DB_NAME', 'inceptionDB' );
+define( 'DB_USER', 'user' );
+define( 'DB_PASSWORD', '***' );
+define( 'DB_HOST', 'mariadb:3306' );
 
 Fix your old config. ------------------------------------
 Whoops, we now need an entirely different config for our server.

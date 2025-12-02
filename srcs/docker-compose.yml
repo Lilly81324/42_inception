@@ -5,23 +5,38 @@ services:
     image: nginx:1.0
     container_name: inception-nginx
     ports: 
-    - "${NGINX_PORT}:${NGINX_PORT}"
+    - "${E_NGX_PORT}:${E_NGX_PORT}"
     build: ./requirements/nginx/
+    networks:
+    - inception_net
   mariadb:
     image: mariadb:1.0
     container_name: inception-mariadb
     build: ./requirements/mariadb/
     environment:
-      MDB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
-      MDB_DATABASE: inceptionDB
-      MDB_USER: user
-      MDB_PASSWORD: ${MARIADB_PASSWORD}
+      MDB_ROOT_PASSWORD:  ${E_MDB_ROOT_PWD}
+      MDB_DATABASE:       ${E_MDB_DBNAME}
+      MDB_USER:           ${E_MDB_USER}
+      MDB_PASSWORD:       ${E_MDB_USER_PWD}
     volumes:
       - mariadb_vol:/var/lib/mysql
+    networks:
+      - inception_net
   wordpress:
     image: wordpress:1.0
     container_name: inception-wordpress
     build: ./requirements/wordpress/
+    networks:
+      - inception_net
+    environment:
+      MDB_DATABASE:       ${E_MDB_DBNAME}
+      MDB_USER:           ${E_MDB_USER}
+      MDB_PASSWORD:       ${E_MDB_USER_PWD}
+      MDB_NAME:           mariadb
+      MDB_PORT:           ${E_MDB_PORT}
 
 volumes:
   mariadb_vol:
+
+networks:
+  inception_net:

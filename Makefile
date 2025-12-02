@@ -77,6 +77,7 @@ clean: stop
 # Deletes Images, stopping and deleting running Containers
 fclean: clean
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
+	docker volume rm inception_mariadb_vol
 
 # Displays helpfull info
 # safe
