@@ -1,24 +1,30 @@
-NAME=abc.txt
-COMPOSE_PATH_FLAGS = -f ./srcs/docker-compose.yml #--progress=plain
-PURPLE = \033[1;35m # Green color
-BROWN = \033[0;33m # Green color
-GREEN = \033[0;32m # Green color
-RED = \033[0;31m # Green color
-NC = \033[0m # No color
-SECRET_DIR_BACKUP = ./secrets/
-SECRET_DIR_NGINX = ./srcs/requirements/nginx/tools/ssl/
-SECRETS = $(SECRET_DIR_NGINX)server.key $(SECRET_DIR_NGINX)server.crt
+NAME =					abc.txt
+COMPOSE_PATH_FLAGS =	-f ./srcs/docker-compose.yml #--progress=plain
 
-# For messages, write
-# echo "$(PURPLE)Inception: $(...)...$(NC)"
-# Purple = 	Inceptions name only!
-# Green = 	postiive feedback
-# Brown =	Neutral feedback
-# Red = 	negative feedback
+PURPLE =				\033[1;35m # Green color
+BROWN =					\033[0;33m # Green color
+GREEN =					\033[0;32m # Green color
+RED =					\033[0;31m # Green color
+NC =					\033[0m # No color
+
+SECRET_DIR_BACKUP =		./secrets/
+
+SECRET_DIR_NGINX =		./srcs/requirements/nginx/tools/ssl/
+NGINX_SECRETS = 		$(SECRET_DIR_NGINX)server.key \
+						$(SECRET_DIR_NGINX)server.crt
+
+SECRET_DIR_ENV =		./srcs/
+ENV_SECRETS =			$(SECRET_DIR_ENV).env
+
+SECRETS = $(NGINX_SECRETS) $(ENV_SECRETS)
 
 # Get Nginx secret files from Backup directory
 $(SECRET_DIR_NGINX)%: $(SECRET_DIR_BACKUP)%
-	cat $< > $@
+	cp $< $@
+
+# Get env secret files from Backup directory
+$(SECRET_DIR_ENV)%: $(SECRET_DIR_BACKUP)%
+	cp $< $@
 
 # Composes Dockers, if no Images exist
 all: $(SECRETS)
@@ -31,27 +37,27 @@ all: $(SECRETS)
 # 	fi
 	make build
 
-# Show all currently running Inception Containers
-show:
-	@docker ps | grep inception | awk '{print $$NF}'
+# Builds all Images
+build: $(SECRETS)
+	docker compose $(COMPOSE_PATH_FLAGS) build
 
 # Launches all Containers as background processes
-run:
+run: $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) up -d
 	@echo "$(PURPLE)Inception: $(GREEN)Started all Containers$(NC)"
 
-# Builds all Images
-build:
-	docker compose $(COMPOSE_PATH_FLAGS) build
+# Show all currently running Inception Containers
+show: $(SECRETS)
+	@docker ps | grep inception | awk '{print $$NF}'
 
 
 # Builds without caching
-rebuild:
+rebuild: $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) build --no-cache
 
 
 # Stops all services, if any are running
-stop:
+stop: $(SECRETS)
 	@if docker ps | grep -q inception; then \
 		docker compose $(COMPOSE_PATH_FLAGS) stop ;\
 		echo "$(PURPLE)Inception: $(GREEN)Stopped all Containers$(NC)";\
@@ -59,7 +65,7 @@ stop:
 
 
 # Removes Containers, stopping any running ones
-clean: stop
+clean: stop $(SECRETS)
 	@if docker ps -a | grep -q inception-nginx; then \
 		docker rm inception-nginx ;\
 		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Container$(NC)";\
@@ -75,16 +81,28 @@ clean: stop
 
 
 # Deletes Images, stopping and deleting running Containers
-fclean: clean
+fclean: clean $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
 	docker volume rm inception_mariadb_vol
 
 # Displays helpfull info
 # safe
 help:
-	@echo "$(PURPLE)Inception:"
-	@echo "$(BROWN)    make all : Set up Dockers and Containers by running the docker-compose.yml"
-	@echo "$(BROWN)    make run : To run the Containers that were created"
+	@echo "$(PURPLE)Inception:$(NC)"
+	@echo "$(BROWN)    make         : $(NC)Build Images by running the docker-compose.yml"
+	@echo "$(BROWN)    make build   : $(NC)Same as 'make'"
+	@echo "$(BROWN)    make show    : $(NC)To display all the Containers currently running"
+	@echo "$(BROWN)    make rebuild : $(NC)Build Images without caching (slow)"
+	@echo "$(BROWN)    make stop    : $(NC)Stops all Containers"
+	@echo "$(BROWN)    make clean   : $(NC)Stops and deletes all Containers"
+	@echo "$(BROWN)    make fclean  : $(NC)Stops and deletes all Containers, Images and Volumes"
 	@echo -n "$(NC)"
+
+# For messages, write
+# echo "$(PURPLE)Inception: $(...)...$(NC)"
+# Purple = 	Inceptions name only!
+# Green = 	postiive feedback
+# Brown =	Neutral feedback
+# Red = 	negative feedback
 
 .PHONY: all show run build rebuild stop clean fclean help

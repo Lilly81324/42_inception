@@ -28,7 +28,7 @@ Add this to your Dockerfile:
 RUN mkidr -p /var/folder
 WORKDIR /var/folder
 (note: WORKDIR already creates the directory by itself,
-so mkdir is optional)
+so mkdir is redundant)
 
 Next, lets upload some Files to the Container, 
 by copying files from our machine

@@ -123,7 +123,15 @@ ssl_certificate_key /etc/nginx/ssl/server.key;
 As well as writing "ssl" after the value of your "listen" directive:
 listen       80 ssl;
 
+
+
 RUNNING THE NGINX -------------------------------------------------------------
+
+!IMPORTANT!
+Most of this step is optional, and just for learning.
+If you just want to get to the part, 
+where I write what we need for WordPress to work,
+jump to the next Block "NGINX AND WORDPRESS"
 
 Start the Server by running:
 nginx
@@ -171,6 +179,111 @@ host: "127.0.0.1"
 Take a look at the path its trying to open, and check if that is where your file really is.
 You can also try to look into /var/log/nginx/access.log,
 if it holds any usefull information.
+
+
+
+NGINX WITH WORDPRESS ----------------------------------------------------------
+
+Helpfull links:
+https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/
+Basically the same thing that I am going to explain here,
+but without reasoning, why its done as such.
+
+A great example of a config that works with Wordpress,
+is nginx-wordpress.conf, which sould be in this directory.
+Look at it, as you read this block, and you should understand everything.
+
+In order to get Nginx and Wordpress to work hand-in-hand,
+we need to specify a few different things.
+
+Our Server will need to relay the Requests made to Wordpress.
+To do this, we need the root to be the directory of our wordpress,
+the way it is specified in the Wordpress Container.
+Example:
+root   /var/www/html/example.com/wordpress
+
+This is also a good point, 
+to mention that if you specify a root in the server block of your config,
+it applies to all the Locations, that dont have a root specified.
+I reccomend doing this, since it makes your life much easier.
+Also, it allows you to still have some files in your NGINX Container,
+that you can specify, by writing a different root in an extra Location.
+
+Another thing you should specify, is what file to service,
+if the user goes into a directory instead of a file.
+For this, we write:
+index	index.php index.html index.htm;
+into our server block.
+This way, first we will try to give the php file,
+(which is what wordpress needs)
+then any html or htm files, if no php is found.
+
+This is optional, but recommended.
+You can also add a maximum size, that Requests to your server may be:
+client_max_body_size 500M;
+(in server block)
+Here we specify that the client may only make Requests up to 500Mb.
+
+You should also specify, in which way to work with normal files,
+that come to your '/' Location.
+Add this in your / Location block:
+try_files $uri $uri/ /index.php?$args;
+This will first try to service any file that you specified.
+But if you specified the php script, 
+(The followign is speculation, i am not sure this is how it works)
+then the query part of your Request is given as arguments to this script.
+Regardless, this is required for php to work.
+
+This is optional:
+You should also add the /favicon.ico and /robots.txt
+Locations, as specified in nginx-wordpress.conf.
+Theese are just there, to remove some of the clutter,
+that you would get in your logs, because of how websites send Requests.
+Any Request always looks for a favicon.ico, and throws warning,
+if it cannot find it, so we just make a dummy one, to silence it.
+/robots.txt is what search engines look for,
+and it acts very similar to favicon. Silence it, ignore it, fix it.
+
+Now, this is MOST IMPORTANT.
+We have to add a
+location ~ \.php$
+This means, we make a new Location, that services certain Requests.
+Usually we would write something like /folder,
+meaning that this Location should service any Requests to /folder.
+However, here we specify, that we are using a regex (regular expression).
+The ~ indicates, that a regex follows, which specifies the uris to service.
+We start by escaping the ., by writing a \.
+In Regex, a regular . would mean a wildcard.
+But we actually mean a normal ., which is why we escape it.
+We end the whole block with a $, which says, 
+that this is the end of the input.
+So this location services any file, that ends in ".php".
+
+In that Location, we need to specify the following three lines:
+1) To "include    fastcgi_params;"
+This copy pastes that file, which allows us to use fastcgi.
+Not sure how important this is.
+2) "fastcgi_pass wordpress:9000;"
+This is most important.
+Here, we tell fastcgi to handle this Request,
+which redirects this Request into our Wordpress Container, 
+on the port 9000.
+The exact name of your wordpress Container matters here.
+It should be the name of your wordpress service in the docker-compose.
+Make sure, that whatever port you specify here, 
+you also later set your wordpress Config to.
+3) "fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;"
+Not really sure what this does, but it looks like its identfying the name,
+of the file we want to execute, and stores the rest of the uri as parameters.
+
+Also, the IONOS recommends this Location:
+"location ~* \.(js|css|png|jpg|jpeg|gif|ico)$"
+Which again, uses a regex to say:
+(Case insensitive)
+Any file ending in one of the following extensions.
+It makes a Cookie for them, and caches those files.
+
+
 
 RUNNING NGINX with Docker -----------------------------------------------------
 
