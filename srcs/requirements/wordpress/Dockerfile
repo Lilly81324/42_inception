@@ -22,10 +22,10 @@ RUN chown -R www-data:www-data /var/www/html
 
 # Set our new Config, so Wordpress listens on 9000 to any Connection
 RUN rm -f /etc/php/8.2/fpm/pool.d/www.conf
-RUN cat ./www.conf > /etc/php/8.2/fpm/pool.d/www.conf
+RUN cp ./conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 
 # Use old config, so we can specify the Database to service
 RUN rm -f ./wordpress/wp-config.php
 
 # Run in foreground
-CMD ["./run.sh"]
+CMD ["./tools/run.sh"]

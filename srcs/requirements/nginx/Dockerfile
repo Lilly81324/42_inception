@@ -21,7 +21,7 @@ RUN apt --yes install nginx
 # Create ssl directory for NGINX
 RUN mkdir /etc/nginx/ssl
 # Copy Certificate and Key for NGINX
-# If this fails, make sure to add put the certificate and key
+# If this fails, make sure to add the certificate and key
 # into the directory as specified here:
 COPY ./tools/ssl/server.key /etc/nginx/ssl/server.key
 COPY ./tools/ssl/server.crt /etc/nginx/ssl/server.crt
@@ -33,7 +33,7 @@ RUN rm -rf /usr/share/nginx/html
 RUN mkdir /usr/share/nginx/html
 
 # Copy NGINX Config into Docker
-COPY ./tools/nginx.conf /etc/nginx/nginx.conf
+COPY ./conf/nginx.conf /etc/nginx/nginx.conf
 # Copy all html files into target
 COPY ./tools/html /usr/share/nginx/html
 

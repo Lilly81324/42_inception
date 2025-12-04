@@ -5,6 +5,6 @@ chown -R mysql:mysql /var/lib/mysql
 
 # Substitution happens here, because Enviroment Variables are only
 # accessible in runtime, not compile time
-envsubst < /var/simple/template.sql > /var/simple/init.sql
+envsubst < /var/simple/tools/template.sql > /var/simple/tools/init.sql
 
-mysqld --init-file=/var/simple/init.sql
+mysqld --init-file=/var/simple/tools/init.sql

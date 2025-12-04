@@ -45,6 +45,7 @@ build: $(SECRETS)
 run: $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) up -d
 	@echo "$(PURPLE)Inception: $(GREEN)Started all Containers$(NC)"
+	@echo "$(PURPLE)Inception: $(GREEN)Go visit https://sikunne.42.fr:443/ to view the page$(NC)"
 
 # Show all currently running Inception Containers
 show: $(SECRETS)
@@ -83,10 +84,10 @@ clean: stop $(SECRETS)
 # Deletes Images, stopping and deleting running Containers
 fclean: clean $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
-	docker volume rm inception_mariadb_vol
+
+# docker volume rm inception_mariadb_vol
 
 # Displays helpfull info
-# safe
 help:
 	@echo "$(PURPLE)Inception:$(NC)"
 	@echo "$(BROWN)    make         : $(NC)Build Images by running the docker-compose.yml"
