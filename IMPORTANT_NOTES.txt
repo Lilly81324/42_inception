@@ -4,3 +4,6 @@ But I dont think we are allowed to upload that one as well.
 
 When doing the eval, copy secret files into directory
 .../nginx/tools/ssl
+
+Delete template.env
+and check other files if they should be uploaded

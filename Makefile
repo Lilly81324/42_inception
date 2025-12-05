@@ -84,8 +84,9 @@ clean: stop $(SECRETS)
 # Deletes Images, stopping and deleting running Containers
 fclean: clean $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
+	docker volume rm inception_mariadb_vol
+	docker volume rm inception_wordpress_vol
 
-# docker volume rm inception_mariadb_vol
 
 # Displays helpfull info
 help:

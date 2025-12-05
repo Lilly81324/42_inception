@@ -1,17 +1,6 @@
 name: ${NAME}
 
 services:
-  nginx:
-    image: nginx:1.0
-    container_name: inception-nginx
-    build: ./requirements/nginx/
-    restart: on-failure
-    ports: 
-    - "${E_NGX_PORT}:${E_NGX_PORT}"
-    volumes:
-      - wordpress_vol:/var/www/html/sikunne.42.fr/wordpress
-    networks:
-    - inception_net
   mariadb:
     image: mariadb:1.0
     container_name: inception-mariadb
@@ -31,16 +20,33 @@ services:
     container_name: inception-wordpress
     build: ./requirements/wordpress/
     restart: on-failure
+    depends_on:
+    - mariadb
     volumes:
       - wordpress_vol:/var/www/html/sikunne.42.fr/wordpress
     networks:
       - inception_net
     environment:
+      WP_ROOT_USER:       root
+      WP_ROOT_PASSWORD:   ${E_MDB_ROOT_PWD}
+      WP_ROOT_EMAIL:      ${E_WP_MAIL}
       MDB_DATABASE:       ${E_MDB_DBNAME}
       MDB_USER:           ${E_MDB_USER}
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
       MDB_NAME:           mariadb
       MDB_PORT:           ${E_MDB_PORT}
+  nginx:
+    container_name: nginx
+    build: ./requirements/nginx/
+    restart: on-failure
+    depends_on:
+      - wordpress
+    ports: 
+    - "443:443"
+    volumes:
+      - wordpress_vol:/var/www/html/sikunne.42.fr/wordpress
+    networks:
+    - inception_net
 
 volumes:
   mariadb_vol:
@@ -48,3 +54,4 @@ volumes:
 
 networks:
   inception_net:
+    name: inception

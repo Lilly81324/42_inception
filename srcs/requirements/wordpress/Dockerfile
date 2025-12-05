@@ -11,11 +11,13 @@ RUN apt update
 # php-fpm -> Php Execution CGI
 # wget -> For Downloading from Website
 # gettext-base -> For envsubst
-RUN apt install -y wordpress php-fpm wget gettext-base
+# curl -> For installing wp client
+RUN apt install -y wordpress php-fpm wget gettext-base curl
 
 # Download Wordpress into html folder
 RUN wget https://wordpress.org/latest.tar.gz
 RUN tar -xvzf latest.tar.gz
+RUN rm latest.tar.gz
 
 # Make Wordpress and nginx users owner of html dir
 RUN chown -R www-data:www-data /var/www/html
@@ -24,7 +26,7 @@ RUN chown -R www-data:www-data /var/www/html
 RUN rm -f /etc/php/8.2/fpm/pool.d/www.conf
 RUN cp ./conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 
-# Use old config, so we can specify the Database to service
+# Remove old config, so we can specify the Database to service
 RUN rm -f ./wordpress/wp-config.php
 
 # Run in foreground
