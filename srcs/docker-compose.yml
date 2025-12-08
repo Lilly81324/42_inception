@@ -3,7 +3,7 @@ name: ${NAME}
 services:
   mariadb:
     image: mariadb:1.0
-    container_name: inception-mariadb
+    container_name: mariadb
     build: ./requirements/mariadb/
     restart: on-failure
     volumes:
@@ -17,7 +17,7 @@ services:
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
   wordpress:
     image: wordpress:1.0
-    container_name: inception-wordpress
+    container_name: wordpress
     build: ./requirements/wordpress/
     restart: on-failure
     depends_on:
@@ -27,14 +27,19 @@ services:
     networks:
       - inception_net
     environment:
-      WP_ROOT_USER:       root
-      WP_ROOT_PASSWORD:   ${E_MDB_ROOT_PWD}
-      WP_ROOT_EMAIL:      ${E_WP_MAIL}
+      MDB_NAME:           mariadb
       MDB_DATABASE:       ${E_MDB_DBNAME}
+      MDB_PORT:           ${E_MDB_PORT}
       MDB_USER:           ${E_MDB_USER}
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
-      MDB_NAME:           mariadb
-      MDB_PORT:           ${E_MDB_PORT}
+
+      WP_ROOT_USER:       root
+      WP_ROOT_PASSWORD:   ${E_MDB_ROOT_PWD}
+      WP_ROOT_EMAIL:      ${E_WP_ROOT_MAIL}
+      
+      WP_USER:            ${E_MDB_USER}
+      WP_PASSWORD:        ${E_MDB_USER_PWD}
+      WP_MAIL:            ${E_WP_MAIL}
   nginx:
     container_name: nginx
     build: ./requirements/nginx/

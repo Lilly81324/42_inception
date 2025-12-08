@@ -1,5 +1,6 @@
 NAME =					abc.txt
 COMPOSE_PATH_FLAGS =	-f ./srcs/docker-compose.yml #--progress=plain
+DOCKER =				docker compose $(COMPOSE_PATH_FLAGS)
 
 PURPLE =				\033[1;35m # Green color
 BROWN =					\033[0;33m # Green color
@@ -39,46 +40,35 @@ all: $(SECRETS)
 
 # Builds all Images
 build: $(SECRETS)
-	docker compose $(COMPOSE_PATH_FLAGS) build
+	@$(DOCKER) build
 
 # Launches all Containers as background processes
 run: $(SECRETS)
-	docker compose $(COMPOSE_PATH_FLAGS) up -d
+	@$(DOCKER) up -d
 	@echo "$(PURPLE)Inception: $(GREEN)Started all Containers$(NC)"
 	@echo "$(PURPLE)Inception: $(GREEN)Go visit https://sikunne.42.fr:443/ to view the page$(NC)"
 
 # Show all currently running Inception Containers
 show: $(SECRETS)
-	@docker ps | grep inception | awk '{print $$NF}'
+	@echo "$(PURPLE)Inception: $(GREEN)Listing all running services:$(NC)"
+	@$(DOCKER) ps
 
 
 # Builds without caching
 rebuild: $(SECRETS)
-	docker compose $(COMPOSE_PATH_FLAGS) build --no-cache
+	@$(DOCKER) build --no-cache
 
 
 # Stops all services, if any are running
 stop: $(SECRETS)
-	@if docker ps | grep -q inception; then \
-		docker compose $(COMPOSE_PATH_FLAGS) stop ;\
-		echo "$(PURPLE)Inception: $(GREEN)Stopped all Containers$(NC)";\
-	fi
+	@$(DOCKER) stop
+	echo "$(PURPLE)Inception: $(GREEN)Stopped Containers$(NC)"
 
 
 # Removes Containers, stopping any running ones
 clean: stop $(SECRETS)
-	@if docker ps -a | grep -q inception-nginx; then \
-		docker rm inception-nginx ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted NGINX Container$(NC)";\
-	fi
-	@if docker ps -a | grep -q inception-mariadb; then \
-		docker rm inception-mariadb ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted MariaDB Container$(NC)";\
-	fi
-	@if docker ps -a | grep -q inception-wordpress; then \
-		docker rm inception-wordpress ;\
-		echo "$(PURPLE)Inception: $(GREEN)Deleted WordPress Container$(NC)";\
-	fi
+	$(DOCKER) rm --force --stop
+	echo "$(PURPLE)Inception: $(GREEN)Deleted Containers$(NC)"
 
 
 # Deletes Images, stopping and deleting running Containers
