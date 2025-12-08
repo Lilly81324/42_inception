@@ -62,13 +62,13 @@ rebuild: $(SECRETS)
 # Stops all services, if any are running
 stop: $(SECRETS)
 	@$(DOCKER) stop
-	echo "$(PURPLE)Inception: $(GREEN)Stopped Containers$(NC)"
+	@echo "$(PURPLE)Inception: $(GREEN)Stopped Containers$(NC)"
 
 
 # Removes Containers, stopping any running ones
 clean: stop $(SECRETS)
 	$(DOCKER) rm --force --stop
-	echo "$(PURPLE)Inception: $(GREEN)Deleted Containers$(NC)"
+	@echo "$(PURPLE)Inception: $(GREEN)Deleted Containers$(NC)"
 
 
 # Deletes Images, stopping and deleting running Containers

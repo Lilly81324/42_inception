@@ -69,5 +69,5 @@ else
 fi
 
 
-# Run in foreground
-php-fpm8.2 -F
+# Give full control to this command
+exec php-fpm8.2 -F

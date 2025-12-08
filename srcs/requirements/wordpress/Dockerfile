@@ -29,15 +29,10 @@ RUN cp ./conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 # Remove old config, so we can specify the Database to service
 RUN rm -f ./wordpress/wp-config.php
 
-# Install wp-cli for interactin with wordpress via terminal
-RUN mkdir wp-cli
-RUN cd wp-cli
+# Install wp-cli for interacting with Wordpress through Terminal
 RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 RUN chmod +x wp-cli.phar 
 RUN mv wp-cli.phar /usr/local/bin/wp
-RUN wp core download --allow-root
-RUN cd ..
-RUN rm -rf wp-cli
 
 # Run in foreground
 CMD ["./tools/run.sh"]
