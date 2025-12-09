@@ -1,3 +1,7 @@
+MAKE https://intra.42.fr GO TO YOUR WEBSITE:
+Go into /etc/hosts and add a line:
+127.0.0.1	intra.42.fr www.intra.42.fr
+
 DOWNLOAD EXISTING PAGE INTO FILE:
 wp option get page_on_front --allow-root
 To get the index of that page

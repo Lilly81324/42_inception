@@ -17,7 +17,7 @@ services:
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
   html:
     container_name: html
-    build: ./requirements/html/
+    build: ./requirements/html/bonus/
     restart: on-failure
     volumes:
       - html_vol:/var/www/html/sikunne.42.fr/static
