@@ -1,10 +1,18 @@
 #!/bin/bash
+
 cd /var/www/html/sikunne.42.fr
+
+# Download Wordpress into html folder
+wget https://wordpress.org/latest.tar.gz
+tar -xvzf latest.tar.gz
+rm latest.tar.gz
 
 # Substitute Enviroment Variables at runtime for security
 # Need to declare, which to replace, 
 # cause we dont want to replace $table_prefix
-envsubst '$MDB_DATABASE $MDB_USER $MDB_PASSWORD $MDB_NAME $MDB_PORT' < ./tools/template.php > ./wordpress/wp-config.php
+rm -f ./wordpress/wp-config.php
+envsubst '$MDB_DATABASE $MDB_USER $MDB_PASSWORD $MDB_NAME $MDB_PORT' \
+         < /var/www/html/wordpress_data/tools/template.php > ./wordpress/wp-config.php
 
 cd /var/www/html/sikunne.42.fr/wordpress
 

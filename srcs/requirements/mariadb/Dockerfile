@@ -10,6 +10,7 @@ WORKDIR /var/simple
 
 COPY . .
 
+# Set config for Mariadb
 RUN cat ./conf/new.cnf > /etc/mysql/mariadb.conf.d/50-server.cnf
 
 RUN mkdir -p /run/mysqld
