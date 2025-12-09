@@ -15,6 +15,14 @@ services:
       MDB_DATABASE:       ${E_MDB_DBNAME}
       MDB_USER:           ${E_MDB_USER}
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
+  html:
+    container_name: html
+    build: ./requirements/html/
+    restart: on-failure
+    volumes:
+      - html_vol:/var/www/html/sikunne.42.fr/static
+    networks:
+    - inception_net
   wordpress:
     image: wordpress:1.0
     container_name: wordpress
@@ -46,16 +54,20 @@ services:
     restart: on-failure
     depends_on:
       - wordpress
+      - html
     ports: 
     - "443:443"
     volumes:
       - wordpress_vol:/var/www/html/sikunne.42.fr/wordpress
+      - html_vol:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
+
 
 volumes:
   mariadb_vol:
   wordpress_vol:
+  html_vol:
 
 networks:
   inception_net:

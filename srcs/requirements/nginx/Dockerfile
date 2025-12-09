@@ -34,8 +34,8 @@ RUN mkdir /usr/share/nginx/html
 
 # Copy NGINX Config into Docker
 COPY ./conf/nginx.conf /etc/nginx/nginx.conf
-# Copy all html files into target
-COPY ./tools/html /usr/share/nginx/html
+# # Copy all html files into target
+# COPY ./tools/html /usr/share/nginx/html
 
 # Open port for binding to Host Machine
 EXPOSE 443
