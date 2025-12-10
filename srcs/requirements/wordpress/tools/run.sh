@@ -2,6 +2,11 @@
 
 cd /var/www/html/sikunne.42.fr
 
+until nc -z mariadb 3306; do
+    echo "Waiting for MariaDB..."
+    sleep 1
+done
+
 # Download Wordpress into html folder
 if [ $(ls ./wordpress | wc -l) -eq 0 ]
 then
@@ -52,7 +57,7 @@ if ! wp core is-installed --allow-root ; then
     --allow-root)
 
     # Make Template reference Image and Page
-    sed -i -e "s#REPLACE_ME_WITH_THE_IMG_ID#$IMG_ID#" /var/www/html/wp_data/homepage.html
+    sed -i -e "s#REPLACE_ME_WITH_THE_IMG_ID#$IMG_ID#" /var/www/html/wp_data/tools/homepage.html
     sed -i -e "s#REPLACE_ME_WITH_THE_IMG_PATH#$IMG_PATH#" /var/www/html/wp_data/tools/homepage.html
     sed -i -e "s#REPLACE_ME_WITH_THE_PAGE1INDEX#$PAGE1_INDEX#" /var/www/html/wp_data/tools/homepage.html
    

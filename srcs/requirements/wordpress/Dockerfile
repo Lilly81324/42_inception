@@ -12,10 +12,11 @@ RUN apt update
 # wget -> For Downloading from Website
 # gettext-base -> For envsubst
 # curl -> For installing wp client
-RUN apt install -y wordpress php-fpm wget gettext-base curl
+# netcat-traditional -> For netcat, waiting on mDB
+RUN apt install -y wordpress php-fpm wget gettext-base curl netcat-traditional
 
 # Make Wordpress and nginx users owner of html dir
-RUN chown -R www-data:www-data /var/www/html
+# RUN chown -R www-data:www-data /var/www/html
 
 # Set our new Config, so Wordpress listens on 9000 to any Connection
 RUN rm -f /etc/php/8.2/fpm/pool.d/www.conf

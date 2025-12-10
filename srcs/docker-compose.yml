@@ -16,6 +16,7 @@ services:
       MDB_USER:           ${E_MDB_USER}
       MDB_PASSWORD:       ${E_MDB_USER_PWD}
   html:
+    image: html:1.0
     container_name: html
     build: ./requirements/bonus/html/
     restart: on-failure
@@ -49,6 +50,7 @@ services:
       WP_PASSWORD:        ${E_MDB_USER_PWD}
       WP_MAIL:            ${E_WP_MAIL}
   nginx:
+    image: nginx:1.0
     container_name: nginx
     build: ./requirements/nginx/
     restart: on-failure

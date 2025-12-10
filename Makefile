@@ -34,7 +34,6 @@ $(SECRET_DIR_ENV)%: $(SECRET_DIR_BACKUP)%
 	cp $< $@
 
 $(VOLUME_DIR)%: 
-	echo $@
 	mkdir -p $@
 
 # Composes Dockers, if no Images exist
@@ -84,7 +83,12 @@ clean: stop $(SECRETS)
 # Deletes Images, stopping and deleting running Containers
 fclean: clean $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
+	rm -rf $(VOLUMES)
 
+
+re: fclean build
+
+rerun: re run
 
 # Displays helpfull info
 help:
@@ -96,6 +100,8 @@ help:
 	@echo "$(BROWN)    make stop    : $(NC)Stops all Containers"
 	@echo "$(BROWN)    make clean   : $(NC)Stops and deletes all Containers"
 	@echo "$(BROWN)    make fclean  : $(NC)Stops and deletes all Containers, Images and Volumes"
+	@echo "$(BROWN)    make re  	: $(NC)Force Cleans and then builds again"
+	@echo "$(BROWN)    make rerun  	: $(NC)Force Cleans, Builds and runs"
 	@echo -n "$(NC)"
 
 # For messages, write
