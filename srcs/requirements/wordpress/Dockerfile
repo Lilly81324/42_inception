@@ -1,6 +1,6 @@
 FROM debian:bookworm-20251117-slim
 
-WORKDIR /var/www/html/wordpress_data
+WORKDIR /var/www/html/wp_data
 
 COPY . .
 

@@ -7,7 +7,7 @@ services:
     build: ./requirements/mariadb/
     restart: on-failure
     volumes:
-      - /home/vboxuser/data/mariadb:/var/lib/mysql
+      - /home/sikunne/data/mariadb:/var/lib/mysql
     networks:
       - inception_net
     environment:
@@ -20,7 +20,7 @@ services:
     build: ./requirements/bonus/html/
     restart: on-failure
     volumes:
-      - /home/vboxuser/data/html:/var/www/html/sikunne.42.fr/static
+      - /home/sikunne/data/html:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
   wordpress:
@@ -31,7 +31,7 @@ services:
     depends_on:
     - mariadb
     volumes:
-      - /home/vboxuser/data/wordpress:/var/www/html/sikunne.42.fr/wordpress
+      - /home/sikunne/data/wordpress:/var/www/html/sikunne.42.fr/wordpress
     networks:
       - inception_net
     environment:
@@ -58,16 +58,10 @@ services:
     ports: 
     - "443:443"
     volumes:
-      - /home/vboxuser/data/wordpress:/var/www/html/sikunne.42.fr/wordpress
-      - /home/vboxuser/data/html:/var/www/html/sikunne.42.fr/static
+      - /home/sikunne/data/wordpress:/var/www/html/sikunne.42.fr/wordpress
+      - /home/sikunne/data/html:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
-
-
-volumes:
-  mariadb_vol:
-  wordpress_vol:
-  html_vol:
 
 networks:
   inception_net:

@@ -1,7 +1,9 @@
 FROM debian:bookworm-20251208-slim
 
-WORKDIR /var/www/html/sikunne.42.fr
+WORKDIR /var/www/html/html_data
 
-RUN rm -rf ./static
+RUN mkdir -p /var/www/html/sikunne.42.fr/static
 
-COPY ./tools ./static
+COPY ./tools .
+
+CMD ["./run.sh"]

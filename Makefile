@@ -8,6 +8,12 @@ GREEN =					\033[0;32m # Green color
 RED =					\033[0;31m # Green color
 NC =					\033[0m # No color
 
+VOLUME_DIR =			/home/sikunne/data
+MDB_VOL =				$(VOLUME_DIR)/mariadb
+WP_VOL =				$(VOLUME_DIR)/wordpress
+HTML_VOL =				$(VOLUME_DIR)/html
+VOLUMES = $(MDB_VOL) $(WP_VOL) $(HTML_VOL)
+
 SECRET_DIR_BACKUP =		./secrets/
 
 SECRET_DIR_NGINX =		./srcs/requirements/nginx/tools/ssl/
@@ -27,8 +33,12 @@ $(SECRET_DIR_NGINX)%: $(SECRET_DIR_BACKUP)%
 $(SECRET_DIR_ENV)%: $(SECRET_DIR_BACKUP)%
 	cp $< $@
 
+$(VOLUME_DIR)%: 
+	echo $@
+	mkdir -p $@
+
 # Composes Dockers, if no Images exist
-all: $(SECRETS)
+all: $(SECRETS) $(VOLUMES)
 # Has to check individually somehow
 # CURRENTLY BROKEN
 # 	@if docker images --format table | grep -q nginx; then \
@@ -74,9 +84,6 @@ clean: stop $(SECRETS)
 # Deletes Images, stopping and deleting running Containers
 fclean: clean $(SECRETS)
 	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
-	docker volume rm inception_mariadb_vol
-	docker volume rm inception_wordpress_vol
-	docker volume rm inception_html_vol
 
 
 # Displays helpfull info
