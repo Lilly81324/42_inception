@@ -2,11 +2,6 @@
 
 cd /var/www/html/sikunne.42.fr
 
-until nc -z mariadb 3306; do
-    echo "Waiting for MariaDB..."
-    sleep 1
-done
-
 # Download Wordpress into html folder
 if [ $(ls ./wordpress | wc -l) -eq 0 ]
 then
@@ -28,6 +23,12 @@ envsubst '$MDB_DATABASE $MDB_USER $MDB_PASSWORD $MDB_NAME $MDB_PORT' \
 
 cd /var/www/html/sikunne.42.fr/wordpress
 
+# Depends on MariaDB, so wait plz
+until nc -z mariadb 3306; do
+    echo "Waiting for MariaDB..."
+    sleep 1
+done
+
 # Configure Wordpress Basics
 if ! wp core is-installed --allow-root ; then
     echo "Configuring Wordpress..."
@@ -40,21 +41,21 @@ if ! wp core is-installed --allow-root ; then
 
     # Create Lizard Page
     PAGE1_INDEX=$(wp post create /var/www/html/wp_data/tools/lizard_page.html \
-    --post_type=post \
-    --post_status=publish \
-    --post_title="Lizard Page" \
-    --allow-root \
-    --porcelain)
+        --post_type=post \
+        --post_status=publish \
+        --post_title="Lizard Page" \
+        --allow-root \
+        --porcelain)
 
     # Upload Image
     IMG_ID=$(wp media import /var/www/html/wp_data/tools/homepage_lizard.jpg \
-    --porcelain \
-    --allow-root)
+        --porcelain \
+        --allow-root)
     
     # Get path of Image
     IMG_PATH=$(wp post get $IMG_ID \
-    --field=guid \
-    --allow-root)
+        --field=guid \
+        --allow-root)
 
     # Make Template reference Image and Page
     sed -i -e "s#REPLACE_ME_WITH_THE_IMG_ID#$IMG_ID#" /var/www/html/wp_data/tools/homepage.html
@@ -62,11 +63,11 @@ if ! wp core is-installed --allow-root ; then
     sed -i -e "s#REPLACE_ME_WITH_THE_PAGE1INDEX#$PAGE1_INDEX#" /var/www/html/wp_data/tools/homepage.html
    
     HOME_INDEX=$(wp post create /var/www/html/wp_data/tools/homepage.html \
-    --post_type=page \
-    --post_status=publish \
-    --post_title=Inception \
-    --allow-root \
-    --porcelain)
+        --post_type=page \
+        --post_status=publish \
+        --post_title=Inception \
+        --allow-root \
+        --porcelain)
 
     # Set created Page as Homepage
     wp option update show_on_front page --allow-root
