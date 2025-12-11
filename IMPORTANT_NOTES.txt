@@ -7,3 +7,7 @@ When doing the eval, copy secret files into directory
 
 Delete template.env
 and check other files if they should be uploaded
+
+
+Make sure the Readme and Doc refer to the correct line to change,
+in hte Makefile for the Volume Directory
