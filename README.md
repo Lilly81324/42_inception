@@ -29,35 +29,23 @@ This will give a brief overview about what is needed for each step.
 > If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
 
 ### Prerequisites
-In order to use this proect, you will need:
+In order to use this project, you will need:
 - A system using Linux\
 (Sorry Windows users, but the subject doesn't allow for compatibility)
 - Sudo (Admin) Access\
 (For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
-- Packages: git, bash, make, curl, tee, docker\
-To quickly install all the required packages, run:\
+- Packages: bash, make, docker\
+> [!TIP]
+> If you are using Debian, just download the repository, head into the folder containing the install.pre.sh and run:
+	```
+	chmod +x install_pre.sh ; ./install_pre.sh
+	```
 ```
 chmod +x install_pre.sh ; ./install_pre.sh
 ```
-> [!WARNING]
-> How are they supposed to run that script, if they dont have anything downloaded yet?
-Or manually run:
-```
-sudo apt update ;
-sudo apt install --yes git make curl coreutils ca-certificates ;
-sudo install -m 0755 -d /etc/apt/keyrings ;
-sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc ;
-sudo chmod a+r /etc/apt/keyrings/docker.asc ;
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/debian
-Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
-Components: stable
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-sudo apt update ;
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
+If you are using another Linux Distro, follow this [guide](https://docs.docker.com/engine/install/) to install Docker.
+And then install the package for Makefiles, as well as the bash shell
+**I can't guarantee that this project works on other Distros**
 
 
 ### Installation
