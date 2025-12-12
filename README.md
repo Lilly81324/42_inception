@@ -85,12 +85,12 @@ First, choose one of the 2 options to generate your Configuration
     chmod +x startup.sh ; ./startup.sh
     ```
 - (Advanced)
-    **Create and adjust your own files**
-    \1. Head into the "secrets" folder
-        ```
-        cd secrets
-        ```
-    \2. Take a look at the Readme.txt there and either follow it, or this guide
+    **Create and adjust your own files**\
+	\1. Head into the "secrets" folder
+		```
+		cd secrets
+		```\
+	\2. Take a look at the Readme.txt there and either follow it, or this guide
     \3. Come up with a unique and long passphrase, replace the REPLACE_ME with that phrase below, and run that command
         ```
         openssl req -x509 -sha256 -days 356 -nodes -newkey rsa:2048 -subj "/CN=REPLACE_ME" -keyout ./server.key -out ./server.crt
