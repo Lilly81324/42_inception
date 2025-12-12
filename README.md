@@ -86,21 +86,21 @@ First, choose one of the 2 options to generate your Configuration
     ```
 - (Advanced)
     **Create and adjust your own files**
-    1. Head into the "secrets" folder
+    \1. Head into the "secrets" folder
         ```
         cd secrets
         ```
-    2. Take a look at the Readme.txt there and either follow it, or this guide
-    3. Come up with a unique and long passphrase, replace the REPLACE_ME with that phrase below, and run that command
+    \2. Take a look at the Readme.txt there and either follow it, or this guide
+    \3. Come up with a unique and long passphrase, replace the REPLACE_ME with that phrase below, and run that command
         ```
         openssl req -x509 -sha256 -days 356 -nodes -newkey rsa:2048 -subj "/CN=REPLACE_ME" -keyout ./server.key -out ./server.crt
         ```
-    4. Copy paste the template.env file, and call it just ".env"\
+    \4. Copy paste the template.env file, and call it just ".env"\
         (You might need to activate "Show hidden files" in your file browser)
-    5. Apart from VOLUME_DIR, come up with passwords, usernames, and emails, and replace the blank spaces with them.\
-    (**You may only use a-z, A-Z, 0-9 and underscore _ as characters**)
+    \5. Apart from VOLUME_DIR, come up with passwords, usernames, and emails, and replace the blank spaces with them.\
+    **You may only use a-z, A-Z, 0-9 and underscore _ as characters!**
     6. Choose a folder on your device, where to store and access the Webpages.\
-    **The folder should be empty, but does not have to exist already**
+    **The folder should be empty, but does not have to exist already**\
     (I reccomend something like /home/your_user/data.)
     7. Copy the absolute path of this folder, ("/home/.../data") making sure it does NOT end in a /.
     8. Put this path into your .env file and set the VOLUME_DIR to that value\
