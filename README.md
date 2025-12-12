@@ -39,7 +39,9 @@ To quickly install all the required packages, run:\
 ```
 chmod +x install_pre.sh ; ./install_pre.sh
 ```
-Or manually run:\
+> [!WARNING]
+> How are they supposed to run that script, if they dont have anything downloaded yet?
+Or manually run:
 ```
 sudo apt update ;
 sudo apt install --yes git make curl coreutils ca-certificates ;
@@ -78,11 +80,10 @@ First, choose one of the 2 options to generate your Configuration
 
 - (Recommended)\
     **Run the startup script for a quick and well documented Configuration**
-    1. Run 
+    1. Run this and follow the instructions:
     ```
     chmod +x startup.sh ; ./startup.sh
     ```
-    and follow the instructions
 - (Advanced)
     **Create and adjust your own files**
     1. Head into the "secrets" folder
@@ -96,16 +97,15 @@ First, choose one of the 2 options to generate your Configuration
         ```
     4. Copy paste the template.env file, and call it just ".env"\
         (You might need to activate "Show hidden files" in your file browser)
-    5. Apart from VOLUME_DIR, come up with passwords, usernames, and emails, and replace the blank spaces with them.
-> [!NOTE] 
-> You may only use a-z, A-Z, 0-9 and underscore _ as characters
-
-    6. Choose a folder on your device, where to store and access the Webpages. (I reccomend something like /home/your_user/data)
->[!NOTE] 
-> The folder should be empty, but does not have to exist already
+    5. Apart from VOLUME_DIR, come up with passwords, usernames, and emails, and replace the blank spaces with them.\
+    (**You may only use a-z, A-Z, 0-9 and underscore _ as characters**)
+    6. Choose a folder on your device, where to store and access the Webpages.\
+    **The folder should be empty, but does not have to exist already**
+    (I reccomend something like /home/your_user/data.)
     7. Copy the absolute path of this folder, ("/home/.../data") making sure it does NOT end in a /.
-    8. Put this path into your .env file and set the VOLUME_DIR to that value (Example: VOLUME_DIR=/home/me/data)
-    9. Go into the Makefile at the root of this repository, and in line 14, replace the value for VOLUME_DIR with your copied path \
+    8. Put this path into your .env file and set the VOLUME_DIR to that value\
+    (Example: VOLUME_DIR=/home/me/data)
+    9. Go into the Makefile at the root of this repository, and in line 14, replace the value for VOLUME_DIR with your copied path\
     (It should by default set be to /home/sikunne/data, replace that)
 
 ### Execution
@@ -162,9 +162,9 @@ make help
 [ChatGpt](https://chatgpt.com/) was used in this project.\
 The purpose of this, was to help with the learning process, while keeping the direct solutions to a minimum.\
 To facilitate this, every chat was preceeded with a variation of the prompt:
-```
+`
 Dont give direct solutions, but rather give ambiguous hints, putting LEARNING from this project before SOLVING it
-```
+`
 AI was used in order to:
 - Give examples, explaining the new concepts of this project, by comparing them with familiar ones\
 (Such as Docker Building vs Compilation, or docker-compose vs Makefile)
