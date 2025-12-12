@@ -20,11 +20,94 @@ which will be redirecting Http Requests to the Wordpress Container.
 Additional Services may be used for Bonus Points, as long as they are in the scope of the project
 
 # Instructions
-Installation
-Compilation
-Execution
-Configuration
-Change VOLUME_DIR in Makefile and in .env
+This will give a brief overview about what is needed for each step.
+[!TIP]
+For more basic information, look at USER_DOC.md
+[!TIP]
+If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
+
+### Prerequisites
+In order to use this proect, you will need:
+- A system using Linux
+(Sorry Windows Users, but the subject doesnt allow for compatibility)
+- Sudo (Admin) Access
+(For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
+- Packages: git, bash, make, curl, tee, docker
+To quickly install all the required packages, run:
+`chmod +x install_pre.sh ; ./install_pre.sh`
+Or manually run:
+`sudo apt update ;
+sudo apt install --yes git make curl coreutils ca-certificates ;
+sudo install -m 0755 -d /etc/apt/keyrings ;
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc ;
+sudo chmod a+r /etc/apt/keyrings/docker.asc ;
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update ;
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+`
+
+
+### Installation
+Download the Repository with either
+`git clone https://github.com/Lilly81324/42_inception.git`
+or
+`git clone git@github.com:Lilly81324/42_inception.git`
+
+Then move into the directory with
+`cd 42_inception`
+
+### Compilation
+First, choose one of the 2 options to generate your Configuration
+
+- (Recommended and simple)
+    **Run the startup script for a quick and well documented Configuration**
+    1. Run `chmod +x startup.sh ; ./startup.sh`
+- (Complex)
+    **Create and adjust your own files**
+    1. Head into the "secrets" folder
+        `cd secrets`
+    2. Take a look at the Readme.txt there and either follow it, or this guide
+    3. Come up with a unique and long passphrase, replace the REPLACE_ME with that phrase below, and run that command
+        `openssl req -x509 -sha256 -days 356 -nodes -newkey rsa:2048 -subj "/CN=REPLACE_ME" -keyout ./server.key -out ./server.crt`
+    4. Copy paste the template.env file, and call it just ".env"
+        (You might need to activate "Show hidden files" in your file browser)
+    5. Apart from VOLUME_DIR, come up with passwords, usernames, and emails, and replace the blank spaces with them.
+        [!NOTE] You may only use a-z, A-Z, 0-9 and underscore (_) as characters
+    6. Choose a folder on your device, where to store and access the Webpages. (I reccomend something like /home/your_user/data)
+    [!NOTE] The folder should be empty, and does not have to exist already
+    7. Copy the absolute path of this folder, ("/home/.../data") making sure it does NOT end in a /.
+    8. Put this path into your .env file and set the VOLUME_DIR to that value (Example: VOLUME_DIR=/home/me/data)
+    9. Go into the Makefile at the root of this repository, and replace the value in line 14 vor VOLUME_DIR with that same path (It should by default set be to /home/sikunne/data, replace that)
+
+### Execution
+After creating your config files in the last step,
+go back to the repositories root, and run
+`make`
+to create your Docker Images.
+- fter that, run
+`make run`
+to start the Containers.
+
+Now you can head to https://127.0.0.1:443 to view your Wordpress page.
+Congratulations, you did it.
+
+To stop the Containers from running, run
+`make stop`
+
+To stop your Containers, and delete the Containers, while keeping your data and the Images, run
+`make clean`
+
+For the total deletion, run `make fclean`.
+This will stop the Containers, delete the Dockers, delete the Images, and all the data of the Containers on your host machine.
+
+If you are uncertain about something, run
+`make help`
 
 # Resources
 ### Links
@@ -40,13 +123,13 @@ Change VOLUME_DIR in Makefile and in .env
 -> [Mariadb.com](https://mariadb.com/docs/platform/mariadb-platform-quickstart-guides/security)
 - Using NGINX, MariaDB and Wordpress together\
 -> [Ionos.com](https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/)
-# Usage of AI
-(ChatGpt)[https://chatgpt.com/] was used in this project.\
+### Usage of AI
+[ChatGpt](https://chatgpt.com/) was used in this project.\
 The purpose of this, was to help with the learning process, while keeping the direct solutions to a minimum.\
-To facilitate this, every chat was preceeded with a variation of the prompt: \
+To facilitate this, every chat was preceeded with a variation of the prompt:\
 `Dont give direct solutions, but rather give ambiguous hints, putting LEARNING from this project before SOLVING it`\
-AI was used in order to:\
-- Give examples, explaining the new concepts of this project, by comparing them with existing them with familiar ones\
+AI was used in order to:
+- Give examples, explaining the new concepts of this project, by comparing them with familiar ones\
 (Such as Docker Building vs Compilation, or docker-compose vs Makefile)
 - Feedback the configurations I wrote\
 (After testing and creating a working Configuration)
@@ -58,6 +141,33 @@ AI was used in order to:\
 
 
 # Project description
+This project was written as part of the [42 Wolfsburg](https://42wolfsburg.de) Core Curriculum.\
+I wrote all the code on this on my own, and my intra is "sikunne".
+(Well it might change soon, idk yet)\
+
+The project uses a Makefile, which uses the docker compose command, to work with a docker-compose.yml file.
+The Docker compose file sets up a Docker Network and 3 different Volumes.
+Theese Volumes are folders, that are accesible on the host machine, and will be used to store the Projects Data.
+The network is isolated from the host machine, except for one port (443).
+The Docker Compose will set up 3 (+1 Bonus) Containers, by going into the srsc/requirements folder, and then into the folder for the specific service.
+There, the Dockerfile is used to create an Image.
+This Image is like how a Virtual Machine works,
+and simulates a tiny working Computer, by leeching off the host machines hardware.
+They all run Linux>Debian>Bookworm, because it is lightwight,
+and the subject specifies to use the [penultimate](https://dictionary.cambridge.org/de/worterbuch/englisch/penultimate)
+version of Debian or Alpine.
+Each Container has a different purpose, and runs 1 process each.
+- nginx: Runs a webserver, listening to Http Requests going to Localhost on port 443. Redirects Requests to Php files to the Wordpress Container. Also has access to the Volume maintained by the html Container.
+- html: Sets up very basic html pages in a Volume, terminating once done.
+- mariadb: Database, which is used by Wordpress, in order to track things like Users, Posts, Messages, etc.
+- wordpress: Starts by configuring a Wordpress page. Then runs the php-fpm command to create multiple running worker threads, which handle the CGI from the Php Files, that get requested by the Nginx.
+
+
+There is 2 major concepts to understand when working with Dockers:
+Buildtime and Runtime.
+They are very similar to how those terms work with C programs.
+All the parts of the Dockerfiles, except for the CMD or ENTRYPOINT are ran here.
+This happens, when you run docker
 
 A project at 42 Wolfsburg introducing the concept of Dockers
 
