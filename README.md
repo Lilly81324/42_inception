@@ -16,6 +16,7 @@ each containing only one service, while keeping them isolated in their own netwo
 which will be redirecting Http Requests to the Wordpress Container.
 - The Wordpress Container will be using php-fpm to execute Php Scripts, based on received Requests, while having MariaDB take care of data storage.
 - The MariaDB Container will be used as a Database that controls and tracks multiple different users, tables and other data required by Wordpress.\
+
 Additional Services may be used for Bonus Points, as long as they are in the scope of the project
 
 # Instructions
