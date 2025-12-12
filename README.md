@@ -22,10 +22,10 @@ Additional Services may be used for Bonus Points, as long as they are in the sco
 # Instructions
 This will give a brief overview about what is needed for each step.
 
-> [!TIP]
+> [!NOTE]
 > For more basic information, look at USER_DOC.md
 
-> [!TIP]
+> [!NOTE]
 > If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
 
 ### Prerequisites
@@ -92,6 +92,11 @@ First, choose one of the 2 options to generate your Configuration
     9. Go into the Makefile at the root of this repository, and in line 14, replace the value for VOLUME_DIR with your copied path\
     (It should by default set be to /home/sikunne/data, replace that)
 
+Then go into your /etc/hosts file, and add a line like this:
+```
+127.0.0.1    sikunne.42.fr    www.sikunne.42.fr
+```
+
 ### Execution
 After creating your config files in the last step,
 go back to the repositories root.
@@ -104,7 +109,7 @@ To start your Containers, run:
 make run
 ```
 
-Now you can head to https://127.0.0.1:443 to view your Wordpress page.
+Now you can head to https://sikunne.42.fr:443 to view your Wordpress page.
 Congratulations, you did it.
 
 To stop the Containers from running, run
@@ -185,17 +190,46 @@ Each Container has a different purpose, and runs 1 process each.
 
 
 There is 2 major concepts to understand when working with Dockers:
-Buildtime and Runtime.
+Buildtime and Runtime.\
 They are very similar to how those terms work with C programs.
-All the parts of the Dockerfiles, except for the CMD or ENTRYPOINT are ran here.
-This happens, when you run docker
-
-A project at 42 Wolfsburg introducing the concept of Dockers
-
-For step-by-step tutorials and notes on how to do this project,
-take a look at the "helpfull" folder, and follow the Readme.txt
-
-This project was designed to introduce students to the Concept of Dockerization, in order to familiarize them with real working enviroments.
-Another main point of this exercises was to learn about using secret files and including them securely in the Containers, by using .env files and enviroment variables.
-Students are also supposed to learn about using different, existing services to create a bigger project, instead of writing everything from scratch every time.
-For example, we use the nginx, instead of using our own webserv project.
+All the parts of the Dockerfiles, except for the CMD or ENTRYPOINT are ran here.\
+This happens, when you run docker build \
+or docker compose build.
+Then, once all Images are built, they can be run with
+```
+docker compose up
+```
+or
+```
+docker run
+```
+This starts by creating any BIND volumes, which we have in our case.
+I mounts the folders we specified to each other, making us able to interact with the Docker directly.\
+(Which kind of defeats the whole point of using a Docker)\
+This means, that if we have for example, the Docker mounting its /var/lib/mysql to the host machine through a Volume,
+that folder will be deleted, and recreated.\
+Meaning, that all the contents of that folder are gone.\
+This is the major reason, why I am doing most of the file work in shellscripts.\
+Because anything the Dockerfile does to that directory, happens before the Volume is "created".\
+Meaning that any work on BIND volumes in a Dockerfile is pointless.\
+This is an issue for example, because MariaDB, when being installed, uses that folder, to store some basic tables that it needs to operate.\
+Which means, that now our shellscript has to create theese files again. (Luckily there is a command for this)\
+Another thing that happens at Runtime, is the usage of Enviroment Variables.
+The Docker Compose is capable of reading out a .env file, and if we write it down, then we can store the values of those variables in enviroment variables.
+Theese only show up, in whatever happens at runtime.
+Meaning, if you run
+```
+docker exec -it mariadb bash
+```
+then you can use them.
+Also, they are available in shellscripts, as those happen in runtime as well.\
+\
+A critical issue one should keep in mind, is that some of our services depend on one another.
+During Buildtime, its easy to handle this, as docker compose as the "depends on" directive.
+However, once we run our Containers, nothing is controlling, when one shellscript or command runs, before another.\
+This is critical for things like when Wordpress starts running, before MariaDB could create the Database for Wordpress.
+This means Wordpress will fail, as it cant find the Database, and most following commands will likely fail as well.
+Maybe on following restarts it will succeed, as the database exists then, but thats really not guaranteed.
+So I added a sleep loop in the wordpress script, that waits until mariadb has started its main process.
+To be honest, im not sure why it works, it really shouldn't.
+However, it does for some reason.

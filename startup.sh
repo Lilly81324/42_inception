@@ -13,7 +13,7 @@ EXIT=exit
 DEFAULT_VOL_PATH=/home/user/inception
 DEFAULT_ROOT_MAIL=dummy@mail.com
 DEFAULT_USER_NAME=user42
-DEFAULT_USER_MAIL=dummy@mail.com
+DEFAULT_USER_MAIL=dummy2@mail.com
 INVALID_SYNTAX_ERR="${RED}    Invalid Syntax, only alphanumeric characters or '_'${NC}"
 
 # Make runtime scripts for each service executable
@@ -221,6 +221,7 @@ echo -e "\n\n${HEADLINE}Configuring: User E-Mail      ${GRN}####################
 echo -e "${TXT}This user needs an email adress.${NC}"
 echo -e "${TXT}This is never really used, but is in theory needed for password recovery and such${NC}"
 echo -e "${SUBTXT}    Use the typical Email naming pattern${NC}"
+echo -e "${RED}    May NOT be ${root_mail}, as that is roots mail${NC}"
 echo -e "${SUBTXT}    Or just press Enter for default (${DEFAULT_ROOT_MAIL})"
 echo -e "${SUBTXT}    Examples: max-muster@gmail.com, szfwcaadvdcwfuwnei@nesopf.com, exit${NC}"
 while [ true ]
@@ -281,7 +282,7 @@ echo "#  and a normal user in Wordpress"                            >> ./secrets
 echo "E_MDB_USER=$user_name"                                        >> ./secrets/.env
 echo "# Password for said User"                                     >> ./secrets/.env
 echo "E_MDB_USER_PWD=$user_pwd"                                     >> ./secrets/.env
-echo "# Mail Adress for that user (can be dummy@mail.com)"          >> ./secrets/.env
+echo "# Mail Adress for that user (can be dummy2@mail.com)"          >> ./secrets/.env
 echo "E_WP_MAIL=$user_mail"                                         >> ./secrets/.env
 
 

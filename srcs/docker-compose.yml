@@ -60,8 +60,8 @@ services:
     ports: 
     - "443:443"
     volumes:
-      - ${VOLUME_DIR}/data/wordpress:/var/www/html/sikunne.42.fr/wordpress
-      - ${VOLUME_DIR}/data/html:/var/www/html/sikunne.42.fr/static
+      - ${VOLUME_DIR}/wordpress:/var/www/html/sikunne.42.fr/wordpress
+      - ${VOLUME_DIR}/html:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
 
