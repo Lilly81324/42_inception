@@ -36,7 +36,9 @@ In order to use this proect, you will need:
 (For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
 - Packages: git, bash, make, curl, tee, docker\
 To quickly install all the required packages, run:\
-`chmod +x install_pre.sh ; ./install_pre.sh`\
+```
+chmod +x install_pre.sh ; ./install_pre.sh
+```
 Or manually run:\
 ```
 sudo apt update ;
@@ -58,11 +60,18 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 
 ### Installation
 Download the Repository with either\
-`git clone https://github.com/Lilly81324/42_inception.git`
-or `git clone git@github.com:Lilly81324/42_inception.git`
+```
+git clone https://github.com/Lilly81324/42_inception.git
+```
+or 
+```
+git clone git@github.com:Lilly81324/42_inception.git
+```
 
 Then move into the directory with\
-`cd 42_inception`
+```
+cd 42_inception
+```
 
 ### Compilation
 First, choose one of the 2 options to generate your Configuration
@@ -70,7 +79,9 @@ First, choose one of the 2 options to generate your Configuration
 - (Recommended)\
     **Run the startup script for a quick and well documented Configuration**
     1. Run \
-    `chmod +x startup.sh ; ./startup.sh` \
+    ```
+    chmod +x startup.sh ; ./startup.sh
+    ```\
     and follow the instructions
 - (Advanced)
     **Create and adjust your own files**
