@@ -23,6 +23,20 @@ Additional Services may be used for Bonus Points, as long as they are in the sco
 Change VOLUME_DIR in Makefile and in .env
 
 # Resources
+- Writing a good-looking Readme.md\
+-> [Github Documents](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#line-breaks)
+- Using a Docker Compose file\
+-> [Docker.com](https://docs.docker.com/reference/compose-file)
+- Using the `docker compose` command\
+-> [Docker.com](https://docs.docker.com/reference/cli/docker/compose/)
+- Using and Configuring the NGINX\
+-> [Nginx.org](https://nginx.org/en/docs/)
+- Making a startup script for MariaDB
+-> [Mariadb.com](https://mariadb.com/docs/platform/mariadb-platform-quickstart-guides/security)
+- Using NGINX, MariaDB and Wordpress together\
+ -> [Ionos.com](https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/)
+
+
 
 # Project description
 
