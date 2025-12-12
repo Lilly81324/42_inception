@@ -20,9 +20,14 @@ which will be redirecting Http Requests to the Wordpress Container.
 Additional Services may be used for Bonus Points, as long as they are in the scope of the project
 
 # Instructions
+Installation
+Compilation
+Execution
+Configuration
 Change VOLUME_DIR in Makefile and in .env
 
 # Resources
+### Links
 - Writing a good-looking Readme.md\
 -> [Github Documents](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#line-breaks)
 - Using a Docker Compose file\
@@ -31,15 +36,28 @@ Change VOLUME_DIR in Makefile and in .env
 -> [Docker.com](https://docs.docker.com/reference/cli/docker/compose/)
 - Using and Configuring the NGINX\
 -> [Nginx.org](https://nginx.org/en/docs/)
-- Making a startup script for MariaDB
+- Making a startup script for MariaDB\
 -> [Mariadb.com](https://mariadb.com/docs/platform/mariadb-platform-quickstart-guides/security)
 - Using NGINX, MariaDB and Wordpress together\
- -> [Ionos.com](https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/)
+-> [Ionos.com](https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/)
+# Usage of AI
+(ChatGpt)[https://chatgpt.com/] was used in this project.\
+The purpose of this, was to help with the learning process, while keeping the direct solutions to a minimum.\
+To facilitate this, every chat was preceeded with a variation of the prompt: \
+`Dont give direct solutions, but rather give ambiguous hints, putting LEARNING from this project before SOLVING it`\
+AI was used in order to:\
+- Give examples, explaining the new concepts of this project, by comparing them with existing them with familiar ones\
+(Such as Docker Building vs Compilation, or docker-compose vs Makefile)
+- Feedback the configurations I wrote\
+(After testing and creating a working Configuration)
+- Analzye and evaluate long terminal outputs when debugging \
+(Only when output exceeded reasonable lengths)
+- Solve obscure issues, that official Documentation does not answer \
+(WP-CLI documentation is VERY sparse)
 
 
 
 # Project description
-
 
 A project at 42 Wolfsburg introducing the concept of Dockers
 
