@@ -38,7 +38,8 @@ In order to use this proect, you will need:
 To quickly install all the required packages, run:\
 `chmod +x install_pre.sh ; ./install_pre.sh`\
 Or manually run:\
-```sudo apt update ;
+```
+sudo apt update ;
 sudo apt install --yes git make curl coreutils ca-certificates ;
 sudo install -m 0755 -d /etc/apt/keyrings ;
 sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc ;
@@ -51,7 +52,8 @@ Components: stable
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 sudo apt update ;
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin```
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
 
 
 ### Installation
@@ -95,7 +97,6 @@ After creating your config files in the last step,
 go back to the repositories root.
 To crate the Images, run:
 `make`
-to create your Docker Images.
 To start your Containers, run:\
 `make run`
 
@@ -108,7 +109,7 @@ To stop the Containers from running, run
 To stop your Containers, and delete the Containers, while keeping your data and the Images, run
 `make clean`
 
-For the total deletion, run `make fclean`.
+For a total deletion, run `make fclean`.
 This will stop the Containers, delete the Dockers, delete the Images, and all the data of the Containers on your host machine.
 
 If you are uncertain about something, run
@@ -136,8 +137,8 @@ To facilitate this, every chat was preceeded with a variation of the prompt:\
 AI was used in order to:
 - Give examples, explaining the new concepts of this project, by comparing them with familiar ones\
 (Such as Docker Building vs Compilation, or docker-compose vs Makefile)
-- Feedback the configurations I wrote\
-(After testing and creating a working Configuration)
+- Feedback configurations I wrote\
+(After testing and creating a working configuration)
 - Analzye and evaluate long terminal outputs when debugging \
 (Only when output exceeded reasonable lengths)
 - Solve obscure issues, that official Documentation does not answer \
