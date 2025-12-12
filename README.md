@@ -1,16 +1,14 @@
 ***This project has been created as part of the 42 curriculum by sikunne***
 
 # Description
-## General Scope
+### General Scope
 The students are tasked with creating a secure Docker Network, that can service a working Wordpress website.
-## abc
-<Goals>
+### Goals
 - Teaching students Dockerization
 - Familiarizing students with realistic working enviroments
 - File security and password management through use of .env files
 - Using existing services instead of writing all from scratch
-
-## <Methods>
+### Methods
 The project should be managed with a Makefile, as well as one docker compose file and several Dockerfiles.
 The central idea is, using 3 Containers,
 each containing only one service, while keeping them isolated in their own network.
