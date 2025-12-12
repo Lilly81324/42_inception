@@ -36,13 +36,11 @@ In order to use this project, you will need:
 (For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
 - Packages: bash, make, docker\
 > [!TIP]
-> If you are using Debian, just download the repository, head into the folder containing the install.pre.sh and run:
-	```
-chmod +x install_pre.sh ; ./install_pre.sh
-	```
+> If you are using Debian, just download the repository, head into the folder containing the install_pre.sh and run:  
+`chmod +x install_pre.sh ; ./install_pre.sh`
 
 If you are using another Linux Distro, follow this [guide](https://docs.docker.com/engine/install/) to install Docker.
-And then install the package for Makefiles, as well as the bash shell
+And then install the package for Makefiles, as well as the bash shell\
 **I can't guarantee that this project works on other Distros**
 
 
@@ -55,11 +53,11 @@ or
 ```
 git clone git@github.com:Lilly81324/42_inception.git
 ```
-
-Then move into the directory with
-```
-cd 42_inception
-```
+or hit the green "Code" button at the top, \
+click "Download ZIP",\
+unzip the file where you want it.\
+\
+Then navigate into the folder that has actual files via Terminal.
 
 ### Compilation
 First, choose one of the 2 options to generate your Configuration
