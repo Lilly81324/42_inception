@@ -7,7 +7,7 @@ when "make" is run.
 
 Generate your own server.crt and server.key with
 openssl req -x509 -sha256 -days 356 -nodes -newkey rsa:2048 -subj \
-"/CN=likunnes_SUPER_secre_https_ssl_key_passphrase_4598" \
+"/CN=<secret_key>" \
 -keyout ./server.key -out ./server.crt
 Except replace
 <secret_key> with some keyphrase that you have to keep private.

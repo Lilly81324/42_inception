@@ -137,6 +137,8 @@ make help
 ### Links
 - Writing a good-looking Readme.md\
 -> [Github Documents](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#line-breaks)
+- Seeing Markdown Formatting without 1000 commits\
+-> [Markdown Live Preview](https://markdownlivepreview.com/)
 - Using a Docker Compose file\
 -> [Docker.com](https://docs.docker.com/reference/compose-file)
 - Using the `docker compose` command\
@@ -147,6 +149,7 @@ make help
 -> [Mariadb.com](https://mariadb.com/docs/platform/mariadb-platform-quickstart-guides/security)
 - Using NGINX, MariaDB and Wordpress together\
 -> [Ionos.com](https://www.ionos.com/digitalguide/hosting/blogs/wordpress-nginx/)
+
 ### Usage of AI
 [ChatGpt](https://chatgpt.com/) was used in this project.\
 The purpose of this, was to help with the learning process, while keeping the direct solutions to a minimum.\
