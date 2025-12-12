@@ -40,6 +40,7 @@ In order to use this project, you will need:
 	```
 chmod +x install_pre.sh ; ./install_pre.sh
 	```
+
 If you are using another Linux Distro, follow this [guide](https://docs.docker.com/engine/install/) to install Docker.
 And then install the package for Makefiles, as well as the bash shell
 **I can't guarantee that this project works on other Distros**
