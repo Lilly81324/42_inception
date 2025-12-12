@@ -21,21 +21,21 @@ Additional Services may be used for Bonus Points, as long as they are in the sco
 
 # Instructions
 This will give a brief overview about what is needed for each step.
-[!TIP]
-For more basic information, look at USER_DOC.md
-[!TIP]
-If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
+> [!TIP]
+> For more basic information, look at USER_DOC.md
+>[!TIP]
+>If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
 
 ### Prerequisites
 In order to use this proect, you will need:
-- A system using Linux
+- A system using Linux\
 (Sorry Windows Users, but the subject doesnt allow for compatibility)
-- Sudo (Admin) Access
+- Sudo (Admin) Access\
 (For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
-- Packages: git, bash, make, curl, tee, docker
-To quickly install all the required packages, run:
-`chmod +x install_pre.sh ; ./install_pre.sh`
-Or manually run:
+- Packages: git, bash, make, curl, tee, docker\
+To quickly install all the required packages, run:\
+`chmod +x install_pre.sh ; ./install_pre.sh`\
+Or manually run:\
 `sudo apt update ;
 sudo apt install --yes git make curl coreutils ca-certificates ;
 sudo install -m 0755 -d /etc/apt/keyrings ;
@@ -49,8 +49,7 @@ Components: stable
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 sudo apt update ;
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-`
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
 
 
 ### Installation
