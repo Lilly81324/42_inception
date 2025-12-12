@@ -38,11 +38,8 @@ In order to use this project, you will need:
 > [!TIP]
 > If you are using Debian, just download the repository, head into the folder containing the install.pre.sh and run:
 	```
-	chmod +x install_pre.sh ; ./install_pre.sh
-	```
-```
 chmod +x install_pre.sh ; ./install_pre.sh
-```
+	```
 If you are using another Linux Distro, follow this [guide](https://docs.docker.com/engine/install/) to install Docker.
 And then install the package for Makefiles, as well as the bash shell
 **I can't guarantee that this project works on other Distros**
