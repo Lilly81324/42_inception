@@ -19,7 +19,7 @@ Required before starting:
 - Look into secrets/Readme.txt to see how to configure the .env and ssl
 - Then go into your /etc/hosts file, and add a line like this:
     ```
-    127.0.0.1    sikunne.42.fr    www.sikunne.42.fr
+    127.0.0.1    sikunne.42.fr    www.sikunne.42.fr # Inception by Lilly81324
     ```
     So that when we go to that page, our system knows where to send the Requests to.
 
@@ -45,7 +45,7 @@ Stops the Containers and services from running
 2. `make clean`\
 Deletes all Inception related Containers
 3. `make fclean`\
-Deletes all Images and Volumes
+Deletes all Inception related Images and Volumes
 
 ### Uninstalling
 
@@ -76,7 +76,6 @@ Our env file needs theese parameters set, to work:
 x=____ means that x may be chosen by the user\
 x=y means that x has to have the value y to work
 ```
-NAME=inception
 VOLUME_DIR=____
 E_MDB_DBNAME=inceptionDB
 E_MDB_PORT=3306
@@ -88,14 +87,14 @@ E_WP_MAIL=_____
 ```
 Most data can be chosen freely, as long as it matches `export`s syntax.\
 But VOLUME_DIR must be a valid path, and the Makfile must be set to the same value.\
-E_WP_ROOT_MAIL may not be E_WP_MAIL and vice versa, but both hav to be valid email addresses.
+E_WP_ROOT_MAIL may not be E_WP_MAIL and vice versa, but both have to be valid email addresses.
 
 # Health Report
 1) Check if all Containers are running with:
 ```
 make show
 ```
-Under the "service column, you should see:\
+Under the "service" column, you should see:\
 (Not neccesarily in this order)
 ```
 SERVICE

@@ -11,6 +11,7 @@ You also need an entry to localhost in your `/etc/host` file.
 For anything working with the .env file or the ssl certificate, keep in mind, that the `secrets` folder is only the backup location for them.\
 If there are no files in the target directory, then it will copy the backup to the target.\
 However, the backup does not overwrite.
+So when editing the .env file, make sure to change the one in the target directory (srsc/env)
 
 Backup file     -> Target file\
 `secrets/.env` -> `srcs/.env`\
@@ -60,11 +61,10 @@ If you dont want the domain in your browser to be sikunne.42.fr and instead want
 It is recommended to use the Makefile to interact with the Containers.
 Use 'make help' to list all you can do.
 
-Launching and using Containers through their own Dockerfile is highly discouraged, as this wont work, due to not working with the network, volumes and enviroment variables, that the Container needs.
+Launching and using Containers through their own Dockerfile manually is highly discouraged, as this wont work, due to not working with the network, volumes and enviroment variables, that the Container needs.
 
 ### Interacting with existing Containers
-It is recommended to be in the folder of the docker compose for theese commands.
-Theoretically only the `docker compose` commands require this.
+It is recommended to be in the folder of the `srcs/docker-compose.yml` for theese commands.
 
 - **Show ALL running Containers**\
     ```docker ps```
@@ -119,4 +119,4 @@ Its usually only one line, configured to whatever url you chose for Inception\
 
 All data persists forever by default.
 For deleting all project related data, look at:\
- [USER_DOCS.md > Project Control > Uninstalling](USER_DOCS.md#Uninstalling)
+ [USER_DOCS.md > Project Control > Uninstalling](USER_DOC.md#Uninstalling)

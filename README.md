@@ -23,10 +23,10 @@ Additional Services may be used for Bonus Points, as long as they are in the sco
 This will give a brief overview about what is needed for each step.
 
 > [!NOTE]
-> For more basic information, look at USER_DOC.md
+> For more basic information, look at [USER_DOC](USER_DOC.md)
 
 > [!NOTE]
-> If you are a developer looking to change more complex things about this project, look at DEV_DOC.md
+> If you are a developer looking to change more complex things about this project, look at [DEV_DOC](DEV_DOC.md)
 
 ### Prerequisites
 In order to use this project, you will need:
