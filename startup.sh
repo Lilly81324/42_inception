@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# Colors
 PRP="\033[1;35m"	# Purple color
 BWN="\033[0;33m"	# Brown color
 GRN="\033[0;32m"	# Green color
@@ -8,19 +9,32 @@ NC='\033[0m'		# No color
 TXT=$NC
 SUBTXT=$NC
 HEADLINE=$PRP
+
+# Text Makros
 ABORTION_TXT="${RED}---===xxx===---\nAborted startup script${NC}"
+INVALID_SYNTAX_ERR="${RED}    Invalid Syntax, only alphanumeric characters or '_'${NC}"
 EXIT=exit
+
+# Default Values for .env
 DEFAULT_VOL_PATH=/home/user/inception
 DEFAULT_ROOT_MAIL=dummy@mail.com
 DEFAULT_USER_NAME=user42
 DEFAULT_USER_MAIL=dummy2@mail.com
-INVALID_SYNTAX_ERR="${RED}    Invalid Syntax, only alphanumeric characters or '_'${NC}"
+
+# Default Value to use for /etc/hosts
+HOST_URL=sikunne.42.fr
+
+# \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+# Starting the Script                           				              |
+# /////////////////////////////////////////////////////////////////////////////
 
 # Make runtime scripts for each service executable
 chmod +x ./srcs/requirements/bonus/html/tools/run.sh
 chmod +x ./srcs/requirements/mariadb/tools/run.sh
 chmod +x ./srcs/requirements/wordpress/tools/run.sh
+chmod +x ./install_pre.sh
 
+# Start Message
 echo -e     "${TXT}Welcome to the startup script"
 echo -e     "This will guide you through installing and configuring my Inception Project"
 echo -e     "First, we need to create some Configurations"
@@ -124,7 +138,8 @@ done
 echo -e "\n\n${HEADLINE}Configuring: Root E-Mail      ${GRN}############${RED}............${NC}"
 echo -e "${TXT}The root account needs an email adress.${NC}"
 echo -e "${TXT}This is never really used, but is in theory needed for password recovery and such${NC}"
-echo -e "${SUBTXT}    Use the typical Email naming pattern${NC}"
+echo -e "${SUBTXT}    For this input, there is a different Syntax then usual:${NC}"
+echo -e "${SUBTXT}        Use the typical Email naming pattern${NC}"
 echo -e "${SUBTXT}    Or just press Enter for default (${DEFAULT_ROOT_MAIL})"
 echo -e "${SUBTXT}    Examples: max-muster@gmail.com, szfwcaadvdcwfuwnei@nesopf.com, exit${NC}"
 while [ true ]
@@ -135,12 +150,6 @@ while [ true ]
     if [ -z "$root_mail" ] ; then
         echo -e "${SUBTXT}    No input given, using default${NC}"
         root_mail=${DEFAULT_ROOT_MAIL}
-    fi
-    root_mail=$(echo "$root_mail" | tr "=" " ")
-    export "$root_mail" 2>/dev/null
-    if [ $? -eq 1 ] ; then
-        echo -e "$INVALID_SYNTAX_ERR"
-        continue
     fi
     # Abortion
     if [ "$root_mail" = $EXIT ] ; then
@@ -220,9 +229,10 @@ done
 echo -e "\n\n${HEADLINE}Configuring: User E-Mail      ${GRN}#####################${RED}...${NC}"
 echo -e "${TXT}This user needs an email adress.${NC}"
 echo -e "${TXT}This is never really used, but is in theory needed for password recovery and such${NC}"
-echo -e "${SUBTXT}    Use the typical Email naming pattern${NC}"
+echo -e "${SUBTXT}    For this input, there is a different Syntax then usual:${NC}"
+echo -e "${SUBTXT}        Use the typical Email naming pattern${NC}"
 echo -e "${RED}    May NOT be ${root_mail}, as that is roots mail${NC}"
-echo -e "${SUBTXT}    Or just press Enter for default (${DEFAULT_ROOT_MAIL})"
+echo -e "${SUBTXT}    Or just press Enter for default (${DEFAULT_USER_MAIL})"
 echo -e "${SUBTXT}    Examples: max-muster@gmail.com, szfwcaadvdcwfuwnei@nesopf.com, exit${NC}"
 while [ true ]
     do
@@ -232,12 +242,6 @@ while [ true ]
     if [ -z "$user_mail" ] ; then
         echo -e "${SUBTXT}    No input given, using default${NC}"
         user_mail=${DEFAULT_USER_MAIL}
-    fi
-    user_mail=$(echo "$user_mail" | tr "=" " ")
-    export "$user_mail" 2>/dev/null
-    if [ $? -eq 1 ] ; then
-        echo -e "$INVALID_SYNTAX_ERR"
-        continue
     fi
     # Abortion
     if [ "$user_mail" = $EXIT ] ; then
@@ -262,8 +266,6 @@ openssl req -x509 -sha256 -days 356 -nodes -newkey rsa:2048 -subj "/CN=$ssl_phra
 # Create .env
 rm -f ./secrets/.env
 touch ./secrets/.env
-echo "# Name of the Container structure"                            >> ./secrets/.env
-echo "NAME=inception"                                               >> ./secrets/.env
 echo "# The folder, where your Docker Volumes will be mounted"      >> ./secrets/.env
 echo "VOLUME_DIR=$volume_dir"                                       >> ./secrets/.env
 echo ""                                                             >> ./secrets/.env
@@ -285,13 +287,22 @@ echo "E_MDB_USER_PWD=$user_pwd"                                     >> ./secrets
 echo "# Mail Adress for that user (can be dummy2@mail.com)"          >> ./secrets/.env
 echo "E_WP_MAIL=$user_mail"                                         >> ./secrets/.env
 
+# Add into hosts, in case we dont already have it
+cat /etc/hosts | grep 127.0.0.1 | grep -q $HOST_URL
+if [ $? -eq 1 ] ; then
+    echo "127.0.0.1   $HOST_URL   www.$HOST_URL # Inception by Lilly81324" >> /etc/hosts
+fi
 
 # \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 # Final Output Message                                                        |
 # /////////////////////////////////////////////////////////////////////////////
 
 echo -e "\n\n${HEADLINE}Configuration finished!        ${GRN}########################${NC}"
-echo -e "${TXT} The startup script has finished, and created a .env file and a server.key and server.crt ."
+echo -e "${TXT}The startup script has finished, and created:"
+echo "    a .env file"
+echo "    a server.key"
+echo "    a server.crt"
+echo "    and added $HOST_URL to the hosts"
 echo "To view the given data, look at $PWD/secrets/.env ."
 echo "The startup file has also changed the path in the Makefile."
 echo "You may now use the Makefile."
