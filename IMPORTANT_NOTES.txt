@@ -13,3 +13,6 @@ Make sure the Readme and Doc refer to the correct line to change,
 in hte Makefile for the Volume Directory
 
 Remove the startup.sh script, as it uses potentially infinite loops
+
+Fix Makefile all rule
+> Then fix the references to line 77

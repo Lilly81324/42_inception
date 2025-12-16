@@ -19,7 +19,7 @@ Backup file     -> Target file\
 
 #### Setting up more Enviroment Variables:
 - Add a new line with an entry in the format `VAR_NAME=VAR_VALUE`
-    in your srcs/.env file
+    in your `srcs/.env` file
 - In the service block of your target service, add the `enviroment` block if it doesnt exist,
 and then in it, add your variable as `NEW_VAR_NAME: ${VAR_NAME}`\
 (Take a look at existing Variables)\
@@ -41,20 +41,22 @@ Quickstart:\
 If you dont want the domain in your browser to be sikunne.42.fr and instead want your own domain, then go to each instance of the old url and replace it with your new one.
 
 **Required:** (Changing url)
-- Path in /srcs/requirements/bonus/html/tools/static/index.html file (line 25)
-- The server_name in srcs/requirements/nginx/conf/nginx.conf (line 38)
-- The preinstalled Homepage.html reference paths (lines 12, 16, 22)
-- The wordpress srcs/requirements/wordpress/tools/run.sh shellscripts url (line 37)
-- Add or change the entry in /etc/hosts (line ?)
+- Path in `srcs/requirements/bonus/html/tools/static/index.html` file (line 25)
+- The server_name in `srcs/requirements/nginx/conf/nginx.conf` (line 38)
+- The reference paths in `srcs/requirements/wordpress/tools/homepage.html` reference paths (lines 12, 16, 22)
+- The wordpress `srcs/requirements/wordpress/tools/run.sh` shellscripts url (line 37)
+- Add or change the entry in `/etc/hosts` (line ?)
 
 **Optional:** (Changing filesystem names)
-- HOST_URL in startup.sh (line 25)
-- The Output of the Makefile (line 77)
-- The root path in nginx.conf in general and for the / Location (lines 36, 77)
-- Volume names in docker-compose (lines 24, 35, 63, 64)
-- Path in html Dockerfile (line 5)
-- Paths in htmls run.sh shellscript (lines 5, 8)
-- The wordpress srcs/requirements/wordpress/tools/run.sh shellscripts paths (lines 3, 24)
+- HOST_URL in `startup.sh` (line 25)
+- Value of VOLUME_DIR in `Makefile` (line 14)
+- The Output of the `Makefile` (line 77)
+- Volume names in `srcs/docker-compose.yml` (lines 24, 35, 63, 64)
+- Value of VOLUME_DIR in `srcs/.env` and `secrets/.env` (line 2)
+- The root path in general and for the /static Location in `srcs/requirements/nginx/conf/nginx.conf` (lines 36, 77)
+- Path in `src/requirements/bonus/html/Dockerfile` (line 5)
+- Paths in `src/requirements/bonus/html/tools/run.sh` shellscript (lines 5, 8)
+- The wordpress `srcs/requirements/wordpress/tools/run.sh` shellscripts paths (lines 3, 24)
 
 
 # Container Management

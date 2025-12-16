@@ -24,6 +24,7 @@ SECRET_DIR_ENV		= ./srcs/
 ENV_SECRETS			= $(SECRET_DIR_ENV).env
 SECRETS				= $(NGINX_SECRETS) $(ENV_SECRETS)
 COMPOSE_PATH_FLAGS	= -f ./srcs/docker-compose.yml #--progress=plain
+ENV_FILe			= 
 
 # Shortcuts
 DOCKER =				docker compose $(COMPOSE_PATH_FLAGS)

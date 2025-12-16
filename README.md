@@ -34,7 +34,7 @@ In order to use this project, you will need:
 (Sorry Windows users, but the subject doesn't allow for compatibility)
 - Sudo (Admin) Access\
 (For simplicities sake, run `su` and switch to your super user, before following any of the instructions below)
-- Packages: bash, make, docker\
+- Packages: bash, make, docker
 > [!TIP]
 > If you are using Debian, just download the repository, head into the folder containing the install_pre.sh and run:  
 `chmod +x install_pre.sh ; ./install_pre.sh`
