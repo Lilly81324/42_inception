@@ -1,9 +1,0 @@
-# Dont track secrets
-srcs/requirements/nginx/tools/ssl/server.crt
-srcs/requirements/nginx/tools/ssl/server.key
-srcs/.env
-
-# Dont track backup secrets
-secrets/server.crt
-secrets/server.key
-secrets/.env
