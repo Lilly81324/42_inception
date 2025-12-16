@@ -58,18 +58,13 @@ $(VOLUME_DIR)%:
 
 # Composes Dockers, if no Images exist
 all: $(SECRETS) $(VOLUMES)
-# Has to check individually somehow
-# CURRENTLY BROKEN
-# 	@if docker images --format table | grep -q nginx; then \
-# 		echo "$(PURPLE)Inception: $(BROWN)Nothing to make, all containers exist$(NC)";\
-# 	else \
-# 		make build ;\
-# 	fi
 	make build
+	make run
 
 # Builds all Images
 build: $(SECRETS) $(VOLUMES)
 	@$(DOCKER) build
+	@echo "$(PURPLE)Inception: $(GREEN)Built Inception Images$(NC)"
 
 # Launches all Containers as background processes
 run: $(SECRETS) $(VOLUMES)

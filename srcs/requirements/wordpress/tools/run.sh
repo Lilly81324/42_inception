@@ -7,7 +7,7 @@ if [ $(ls ./wordpress | wc -l) -eq 0 ]
 then
     echo "Empty Volume, downloading Wordpress"
     wget https://wordpress.org/latest.tar.gz
-    tar -xvzf latest.tar.gz
+    tar -xvzf latest.tar.gz 1>/dev/null
     rm latest.tar.gz
 else
     echo "Wordpress files already exist in Volume"

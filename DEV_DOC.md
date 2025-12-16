@@ -50,7 +50,7 @@ If you dont want the domain in your browser to be sikunne.42.fr and instead want
 **Optional:** (Changing filesystem names)
 - HOST_URL in `startup.sh` (line 25)
 - Value of VOLUME_DIR in `Makefile` (line 14)
-- The Output of the `Makefile` (line 77)
+- The Output of the `Makefile` (line 73)
 - Volume names in `srcs/docker-compose.yml` (lines 24, 35, 63, 64)
 - Value of VOLUME_DIR in `srcs/.env` and `secrets/.env` (line 2)
 - The root path in general and for the /static Location in `srcs/requirements/nginx/conf/nginx.conf` (lines 36, 77)
