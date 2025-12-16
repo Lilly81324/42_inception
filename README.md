@@ -176,6 +176,67 @@ This project was written as part of the [42 Wolfsburg](https://42wolfsburg.de) C
 I wrote all the code on this on my own, and my intra is "sikunne".
 (Well it might change soon, idk yet)
 
+### Design choices
+This project uses Docker, Mariadb, and Wordpress, because the subject told us, that we have to use them.
+They are also great, free to use, lightweight systems that mesh well together.
+
+For the Docker Images I chose to use Debian, as I was already plenty familiar with that Distro, as well as the subject only allowing us to use either Debian or Alpine.
+
+### Sources
+Im not sure what the subject wants to know about sources, that isnt already linked in [Resources](#resources).
+I guess some of the sources I also use are:
+- ssl: to generate an ssl certificate for TLS in the nginx
+- wp-cli: For automatically setting up the core of Wordpress as well as some funny pages.
+- bash/shellscript: For some runtime scripts, to make use of them running multiple concurrent commands in a Runtime enviroment
+- Markdown: To create files like this one
+- Git: For uploading files, so they survive me breaking 3 seperate VMs (whoopsies)
+- VSCode: For easier writing and reading of code
+- Vim: For a lightweight Text Editor that doesn have an aneurysm when it is ran as root
+- My old webserv project: to canibalize some of the html files for bonus points
+
+### Comparison of Concepts
+The subject wants us to explain what theese concepts are, to make sure we have understood the asignement.
+
+**Virtual Machines vs Docker**\
+<ins>Similarities</ins>\
+Both use existing Hardware to simulate a seperate working machine on the existing Host PC\
+<ins>Differences</ins>\
+A Virtual Machine starts a whole operating system, including subprocesses, daemons, installs usefull software like a browser, and sets up an enviroment for a human.
+A Docker sets up the bare minimum, so the filesystem, core utility packages, while not launching any processes unless asked for.
+VMs also set up a working Connection to the Internet and outside machines, while a Docker stays isolated.
+
+**Secrets vs Enviroment Variables**\
+Not really sure what they want from us here\
+<ins>Similarities</ins>\
+Both may include data from .env files\
+<ins>Differences</ins>\
+Enviroment Variables hold other information as well, that doesnt have to be secret.
+The main difference however, is that Enviroment Variables are only exposed in whatever enviroment they are, which limits their scope and makes them much more secure then a simple file containing passwords.
+However, enviroment Variables need to be set up somewhere, which eventually requires a file containing secrets in some form.
+
+**Docker Network vs Host Network**\
+<ins>Similarities</ins>\
+Both are Networks, allowing Tcp Connections between different machines, in that network.
+Inside, communication is easy, but contact to the outside is impossible, unless initiated from the inside\
+<ins>Differences</ins>\
+While the Host Network is connected to the Internet, and thereby to the entire world,
+the Docker Network is only conecting the Dockers to the other Dockers in that Network.
+The only exception to that is, when a Port is exposed and mapped through the use of Dockerfiles.
+
+**Docker Volumes vs Bind Mounts**\
+<ins>Similarities</ins>\
+Both end up as a folder in the Container, giving it an additional mounted path.\
+<ins>Differences</ins>\
+Docker Volumes are created before Buildtime, which allows the usage of them inside Dockerfiles.
+However, Bind Mounts are only created after Buildtime, and after Runtime\
+(more on this below)\
+This means that any interaction with Bind Mounts during Buildtime becomes void as soon as Runtime occurs.
+Interaction with Docker Volumes happens in Dockerfiles.
+Interaction with Bind Mounts happens in runtime scripts.
+
+
+### Description
+
 The project uses a Makefile, which uses the docker compose command, to work with a docker-compose.yml file.
 The Docker compose file sets up a Docker Network and 3 different Volumes.
 Theese Volumes are folders, that are accesible on the host machine, and will be used to store the Projects Data.
