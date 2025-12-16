@@ -97,7 +97,7 @@ clean: stop $(SECRETS)
 
 # Deletes Images, stopping and deleting running Containers
 fclean: clean $(SECRETS)
-	docker compose $(COMPOSE_PATH_FLAGS) down --rmi all
+	$(DOCKER) down --rmi all
 	rm -rf $(VOLUMES)
 
 

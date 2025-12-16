@@ -7,7 +7,7 @@ services:
     build: ./requirements/mariadb/
     restart: on-failure
     volumes:
-      - ${VOLUME_DIR}/mariadb:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql
     networks:
       - inception_net
     environment:
@@ -21,7 +21,7 @@ services:
     build: ./requirements/bonus/html/
     restart: on-failure
     volumes:
-      - ${VOLUME_DIR}/html:/var/www/html/sikunne.42.fr/static
+      - html_data:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
   wordpress:
@@ -32,7 +32,7 @@ services:
     depends_on:
     - mariadb
     volumes:
-      - ${VOLUME_DIR}/wordpress:/var/www/html/sikunne.42.fr/wordpress
+      - wordpress_data:/var/www/html/sikunne.42.fr/wordpress
     networks:
       - inception_net
     environment:
@@ -60,11 +60,31 @@ services:
     ports: 
     - "443:443"
     volumes:
-      - ${VOLUME_DIR}/wordpress:/var/www/html/sikunne.42.fr/wordpress
-      - ${VOLUME_DIR}/html:/var/www/html/sikunne.42.fr/static
+      - wordpress_data:/var/www/html/sikunne.42.fr/wordpress
+      - html_data:/var/www/html/sikunne.42.fr/static
     networks:
     - inception_net
 
 networks:
   inception_net:
     name: inception
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${VOLUME_DIR}/mariadb
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${VOLUME_DIR}/wordpress
+  html_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${VOLUME_DIR}/html
