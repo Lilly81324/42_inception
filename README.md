@@ -233,6 +233,11 @@ However, Bind Mounts are only created after Buildtime, and after Runtime\
 This means that any interaction with Bind Mounts during Buildtime becomes void as soon as Runtime occurs.
 Interaction with Docker Volumes happens in Dockerfiles.
 Interaction with Bind Mounts happens in runtime scripts.
+> [!WARNING]
+> So it turns out using BIND mounts is WRONG for this project.\
+I had thought they were the only way to bind a Container to the host machines file system.\
+But during the eval, it is required that you use VOLUMES, and not MOUNTS.\
+There is a way to change, where Volumes are stored, if you are curious, take a look at the srcs/docker-compose.yml
 
 
 ### Description
@@ -278,7 +283,7 @@ or
 ```docker run```
 
 **Volumes**\
-This starts by creating any BIND volumes, which we have in our case.
+This starts by creating any BIND volumes~~, which we have in our case~~.
 It mounts the folders we specified to each other, making us able to interact with the Docker directly.\
 (Which kind of defeats the whole point of using a Docker)\
 This means, that if we have for example, the Docker mounting its /var/lib/mysql to the host machine through a Volume,
@@ -288,7 +293,12 @@ This is the major reason, why I am doing most of the file work in shellscripts.\
 Because anything the Dockerfile does to that directory, happens before the Volume is "created".\
 Meaning that any work on BIND volumes in a Dockerfile is pointless.\
 This is an issue for example, because MariaDB, when being installed, uses that folder, to store some basic tables that it needs to operate.\
-Which means, that now our shellscript has to create theese files again. (Luckily there is a command for this)
+~~Which means, that now our shellscript has to create theese files again. (Luckily there is a command for this)~~
+> [!WARNING]
+> So it turns out using BIND mounts is WRONG for this project.\
+I had thought they were the only way to bind a Container to the host machines file system.\
+But during the eval, it is required that you use VOLUMES, and not MOUNTS.\
+There is a way to change, where Volumes are stored, if you are curious, take a look at the srcs/docker-compose.yml
 
 **Execution**\
 After the Volumes are mounted, the CMD and ENTRYPOINT inside the Dockerfiles are executed, and seen as primary process of that Container, mirorring its lifetime.
