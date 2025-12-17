@@ -95,9 +95,9 @@ clean: stop $(SECRETS)
 	@echo "$(PURPLE)Inception: $(GREEN)Deleted Containers$(NC)"
 
 
-# Deletes Images, stopping and deleting running Containers
+# Deletes Images and Volumes, stopping and deleting running Containers
 fclean: clean $(SECRETS)
-	$(DOCKER) down --rmi all
+	$(DOCKER) down --rmi all --volumes
 	rm -rf $(VOLUMES)
 
 
