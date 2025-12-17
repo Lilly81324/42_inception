@@ -233,6 +233,11 @@ However, Bind Mounts are only created after Buildtime, and after Runtime\
 This means that any interaction with Bind Mounts during Buildtime becomes void as soon as Runtime occurs.
 Interaction with Docker Volumes happens in Dockerfiles.
 Interaction with Bind Mounts happens in runtime scripts.
+> [!WARNING]
+> So it turns out using BIND mounts is WRONG for this project.\
+I had thought they were the only way to bind a Container to the host machines file system.\
+But during the eval, it is required that you use VOLUMES, and not MOUNTS.\
+There is a way to change, where Volumes are stored, if you are curious, take a look at the srcs/docker-compose.yml
 
 
 ### Description
